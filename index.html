@@ -1,13 +1,269 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>personalportfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWARA.EXE</title>
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/desktop.css" />
+  <link rel="stylesheet" href="css/windows.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- BOOT SEQUENCE -->
+  <div id="boot-sequence" class="boot-sequence surface-crt">
+    <div class="boot-content">
+      <div class="boot-logo">SWARA.EXE</div>
+      <div class="boot-lines">
+        <div>BIOS Date 09/12/26 14:02:11 Ver 1.00</div>
+        <div>CPU: ProcessUnit V 2.4GHz</div>
+        <div>Speed : 2.40 GHz</div>
+        <br>
+        <div>Press DEL to run Setup</div>
+        <div>Press ESC to skip boot</div>
+        <br>
+        <div class="boot-loading">
+          Loading SWARA.EXE
+          <span class="loading-bar">
+            <span class="loading-progress"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP ENVIRONMENT -->
+  <div id="desktop-environment" class="desktop surface-crt" style="display: none;">
+    <div class="desktop-background">
+      <div class="asset-slot sticker-slot sticker-1" title="Asset Slot: Sticker 1">[STICKER_01]</div>
+      <div class="asset-slot sticker-slot sticker-2" title="Asset Slot: Sticker 2">[BADGE_01]</div>
+    </div>
+    
+    <!-- ICONS -->
+    <div id="desktop-grid" class="desktop-grid">
+      <div class="desktop-icon" data-app="profile" tabindex="0">
+        <div class="desktop-icon-cartridge">
+          <div class="asset-slot icon-asset-slot">ID</div>
+        </div>
+        <div class="desktop-icon-label">
+          <div class="label-text">
+            <div>PLAYER</div>
+            <div>PROFILE</div>
+          </div>
+        </div>
+      </div>
+      <div class="desktop-icon" data-app="missions" tabindex="0">
+        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">LVL</div></div>
+        <div class="desktop-icon-label"><div class="label-text"><div>MISSION</div><div>SELECT</div></div></div>
+      </div>
+      <div class="desktop-icon" data-app="skills" tabindex="0">
+        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">NODE</div></div>
+        <div class="desktop-icon-label"><div class="label-text"><div>SKILL</div><div>TREE</div></div></div>
+      </div>
+      <div class="desktop-icon" data-app="quests" tabindex="0">
+        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">LOG</div></div>
+        <div class="desktop-icon-label"><div class="label-text"><div>QUEST</div><div>LOG</div></div></div>
+      </div>
+      <div class="desktop-icon" data-app="inventory" tabindex="0">
+        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">INV</div></div>
+        <div class="desktop-icon-label"><div class="label-text"><div>INVENTORY</div></div></div>
+      </div>
+      <div class="desktop-icon" data-app="extras" tabindex="0">
+        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">EXT</div></div>
+        <div class="desktop-icon-label"><div class="label-text"><div>EXTRAS.EXE</div></div></div>
+      </div>
+      <div class="desktop-icon" data-app="contact" tabindex="0">
+        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">MSG</div></div>
+        <div class="desktop-icon-label"><div class="label-text"><div>TRANSMISSION</div></div></div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div class="desktop-hud hud-top-right">
+      <div class="color-primary">PLAYER 01</div>
+      <div class="color-success">SYSTEM ONLINE</div>
+    </div>
+    <div class="desktop-hud hud-center-right">
+      <div>STATUS: READY</div>
+      <div>XP: 0000</div>
+      <div>HIGH SCORE: ----</div>
+    </div>
+    <div class="desktop-hud hud-bottom-right">
+      <div>SWARA.EXE</div>
+      <div>v1.0.0</div>
+    </div>
+
+    <!-- WINDOWS AREA -->
+    <div class="desktop-windows-area">
+      
+      <!-- PROFILE WINDOW -->
+      <div id="window-profile" class="window" style="display: none; width: 700px; height: 550px;" data-theme="var(--pixel-pink)">
+        <div class="window-titlebar" style="background-color: var(--pixel-pink);">
+          <div class="window-title"><span style="margin-right: 8px;">[01]</span>PLAYER PROFILE.EXE</div>
+          <div class="window-controls">
+            <button class="window-btn minimize-btn">_</button>
+            <button class="window-btn close-btn">X</button>
+          </div>
+        </div>
+        <div class="window-content" style="border-top: 4px solid var(--pixel-pink);">
+          <div class="hero-layout">
+            <div class="avatar-col">
+              <div class="asset-slot avatar-slot">
+                <span>🖼️</span>
+                <span>[AVATAR_ASSET.PNG]</span>
+              </div>
+            </div>
+            <div class="info-col">
+              <div class="color-pink text-bold font-mono">PLAYER 01</div>
+              <h2 class="text-display name-display data-profile-name">SWARA</h2>
+              <div class="role-badge data-profile-role">ROLE PLACEHOLDER</div>
+              <div class="btn-group">
+                <button class="btn btn-primary" onclick="openWindow('missions')">VIEW MISSIONS</button>
+                <button class="btn btn-secondary" onclick="openWindow('contact')">TRANSMISSION</button>
+              </div>
+            </div>
+          </div>
+          <div class="content-grid">
+            <div class="content-box">
+              <div class="asset-slot tape-slot">[TAPE]</div>
+              <h3 class="text-display section-title">INTRODUCTION</h3>
+              <p class="data-profile-about"></p>
+            </div>
+            <div class="content-col">
+              <div class="content-box side-box border-pink">
+                <h3 class="text-display section-title color-pink">CURRENTLY LEARNING</h3>
+                <p class="data-profile-learning"></p>
+              </div>
+              <div class="content-box side-box border-blue">
+                <h3 class="text-display section-title color-blue">INTERESTS</h3>
+                <p class="data-profile-interests"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MISSIONS WINDOW -->
+      <div id="window-missions" class="window" style="display: none; width: 750px; height: 500px;" data-theme="var(--arcade-purple)">
+        <div class="window-titlebar" style="background-color: var(--arcade-purple);">
+          <div class="window-title"><span style="margin-right: 8px;">[02]</span>MISSION SELECT.EXE</div>
+          <div class="window-controls">
+            <button class="window-btn minimize-btn">_</button>
+            <button class="window-btn close-btn">X</button>
+          </div>
+        </div>
+        <div class="window-content" style="border-top: 4px solid var(--arcade-purple);">
+          <div class="mission-layout">
+            <div class="mission-list">
+              <h2 class="text-display color-purple">MISSIONS</h2>
+              <button class="mission-btn active">1. PROJECT 1</button>
+              <button class="mission-btn">2. PROJECT 2</button>
+            </div>
+            <div class="mission-details">
+              <div class="asset-slot project-thumb-slot">
+                <span>🖼️</span>
+                <span>[PROJECT_THUMBNAIL.PNG]</span>
+              </div>
+              <div class="mission-header">
+                <h3 class="text-display color-dark">Project 1</h3>
+                <span class="tag">[COMPLETED]</span>
+              </div>
+              <div class="font-mono color-purple text-bold">WEB DEVELOPMENT</div>
+              <p>Description placeholder...</p>
+              <div class="tech-stack-title">TECH STACK:</div>
+              <div class="tech-stack-list">
+                <span class="tech-badge">HTML</span>
+                <span class="tech-badge">CSS</span>
+              </div>
+              <div class="btn-group mt-auto">
+                <button class="btn btn-purple">VIEW PROJECT</button>
+                <button class="btn btn-secondary">GITHUB</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKILLS WINDOW -->
+      <div id="window-skills" class="window" style="display: none; width: 650px; height: 450px;" data-theme="var(--pixel-green)">
+        <div class="window-titlebar" style="background-color: var(--pixel-green);">
+          <div class="window-title"><span style="margin-right: 8px;">[03]</span>SKILL TREE.EXE</div>
+          <div class="window-controls">
+            <button class="window-btn minimize-btn">_</button>
+            <button class="window-btn close-btn">X</button>
+          </div>
+        </div>
+        <div class="window-content" style="border-top: 4px solid var(--pixel-green);">
+          <div class="section-header">
+            <div class="asset-slot header-icon border-green color-green">🌳</div>
+            <div>
+              <h2 class="text-display color-dark">SKILL COLLECTION</h2>
+              <p class="font-mono text-bold color-green">ACQUIRED ABILITIES & TECH</p>
+            </div>
+          </div>
+          <div class="skills-grid">
+            <!-- Will be hydrated by JS, hardcoding one for structure -->
+            <div class="skill-group border-pink">
+              <h3 class="skill-group-title bg-pink">WEB DEVELOPMENT</h3>
+              <div class="skill-badges">
+                <div class="skill-badge"><div class="asset-slot badge-icon bg-pink"></div> HTML</div>
+                <div class="skill-badge"><div class="asset-slot badge-icon bg-pink"></div> CSS</div>
+                <div class="skill-badge"><div class="asset-slot badge-icon bg-pink"></div> JAVASCRIPT</div>
+              </div>
+            </div>
+            <div class="skill-group border-blue">
+              <h3 class="skill-group-title bg-blue">CORE PROGRAMMING</h3>
+              <div class="skill-badges">
+                <div class="skill-badge"><div class="asset-slot badge-icon bg-blue"></div> Python</div>
+                <div class="skill-badge"><div class="asset-slot badge-icon bg-blue"></div> Java</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- START MENU -->
+    <div id="start-menu" class="start-menu hidden">
+      <div class="start-menu-sidebar">
+        <span class="sidebar-text">SWARA.EXE</span>
+      </div>
+      <div class="start-menu-items">
+        <div class="start-menu-item" data-app="profile">
+          <span class="start-menu-item-icon">👤</span>
+          <span class="start-menu-item-text">PLAYER PROFILE</span>
+        </div>
+        <div class="start-menu-item" data-app="missions">
+          <span class="start-menu-item-icon">🎮</span>
+          <span class="start-menu-item-text">MISSION SELECT</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKBAR -->
+    <div class="taskbar">
+      <div class="taskbar-start">
+        <button id="start-btn" class="btn btn-accent start-btn">SWARA.EXE</button>
+      </div>
+      <div id="taskbar-windows" class="taskbar-windows">
+        <!-- JS hydrated -->
+      </div>
+      <div class="taskbar-tray">
+        <span class="tray-player">P1</span>
+        <span class="tray-status">ON</span>
+        <span id="tray-time" class="tray-time"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/windows.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/main.js"></script>
+</body>
 </html>

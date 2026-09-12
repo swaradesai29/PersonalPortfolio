@@ -1,4 +1,4 @@
-export const portfolioData = {
+const portfolioData = {
   about: {
     name: 'Swara',
     role: 'Second Year student at DJSCE',
@@ -16,7 +16,7 @@ export const portfolioData = {
       title: 'Project 1',
       category: '[placeholder]',
       status: '[placeholder]',
-      techStack: '[placeholder]',
+      techStack: ['[placeholder]'],
       description: '[placeholder]',
       links: { github: '#', live: '#' }
     },
@@ -25,7 +25,7 @@ export const portfolioData = {
       title: 'Project 2',
       category: '[placeholder]',
       status: '[placeholder]',
-      techStack: '[placeholder]',
+      techStack: ['[placeholder]'],
       description: '[placeholder]',
       links: { github: '#' }
     }
@@ -41,12 +41,11 @@ export const portfolioData = {
       title: 'Intern',
       date: '[placeholder]',
       status: 'Completed',
-      description: '[ PLACEHOLDER]',
-    },
-
+      description: '[ PLACEHOLDER]'
+    }
   ],
   extras: {
     hobbies: ['[ PLACEHOLDER ]', '[ PLACEHOLDER ]'],
-    funFact: '[ PLACEHOLDER'
+    funFact: '[ PLACEHOLDER ]'
   }
 };
