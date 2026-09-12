@@ -1,0 +1,116 @@
+.boot-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--crt-black);
+  padding: var(--space-4);
+  box-sizing: border-box;
+}
+
+.skip-hint {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-4);
+  font-family: var(--font-mono);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  z-index: 100;
+}
+
+.skip-hint:hover {
+  color: var(--color-text);
+}
+
+.boot-content {
+  width: 100%;
+  max-width: 600px;
+  text-align: left;
+}
+
+.boot-stage {
+  animation: fadeIn 0.1s ease-in;
+}
+
+.boot-welcome {
+  text-align: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.terminal-text {
+  font-family: var(--font-mono);
+  color: var(--color-text);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-1);
+}
+
+.sys-checks {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0;
+}
+
+.sys-checks li {
+  font-family: var(--font-mono);
+  margin-bottom: var(--space-1);
+  color: var(--color-text-muted);
+  opacity: 0;
+  animation: stepReveal 0.1s forwards;
+}
+
+.status-ok {
+  color: var(--color-success);
+  font-weight: bold;
+}
+
+.blink-text {
+  animation: blink 1s step-end infinite;
+}
+
+.enter-btn {
+  font-size: 1.2rem;
+  padding: var(--space-3) var(--space-6);
+  border: var(--border-thick);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes stepReveal {
+  to { opacity: 1; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fadeInBlink {
+  to { opacity: 1; animation: blink 1s step-end infinite; }
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .boot-welcome h1 {
+    font-size: 2rem !important;
+  }
+  .terminal-text {
+    font-size: 1rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .boot-stage, .boot-welcome, .sys-checks li {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+  .blink-text, .sys-checks p {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

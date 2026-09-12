@@ -1,0 +1,82 @@
+:root {
+  /* Core Colors */
+  --crt-black: #0B0B12;
+  --computer-grey: #C9C5BA;
+  --warm-cream: #F3EBD8;
+
+  /* Accent Colors */
+  --pixel-pink: #FF4FB3;
+  --electric-blue: #2869E8;
+  --arcade-purple: #8B4DFF;
+  --pixel-green: #38E890;
+  --y2k-yellow: #F5E45B;
+
+  /* Semantic Colors */
+  --color-bg: var(--crt-black);
+  --color-surface: var(--computer-grey);
+  --color-surface-light: var(--warm-cream);
+  --color-text: var(--warm-cream);
+  --color-text-dark: var(--crt-black);
+  --color-text-muted: #8A8894;
+  --color-primary: var(--pixel-pink);
+  --color-secondary: var(--electric-blue);
+  --color-accent: var(--y2k-yellow);
+  --color-success: var(--pixel-green);
+  --color-warning: var(--y2k-yellow);
+  --color-danger: #FF3366;
+  --color-border: var(--crt-black);
+  --color-border-light: var(--computer-grey);
+
+  /* Typography */
+  --font-display: 'Courier New', Courier, 'Lucida Sans Typewriter', monospace;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Courier New', Courier, monospace;
+
+  /* Spacing System */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Border System */
+  --border-thin: 1px solid var(--color-border);
+  --border-medium: 2px solid var(--color-border);
+  --border-thick: 4px solid var(--color-border);
+  --border-highlight: 2px solid var(--color-primary);
+
+  /* Corner / Shape System */
+  --radius-none: 0;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+
+  /* Shadow System */
+  --shadow-small: 2px 2px 0px 0px rgba(11, 11, 18, 0.2);
+  --shadow-medium: 4px 4px 0px 0px rgba(11, 11, 18, 0.4);
+  --shadow-window: 6px 6px 0px 0px rgba(11, 11, 18, 0.8);
+  --shadow-pixel: 2px 2px 0px 0px var(--color-border);
+
+  /* Motion Tokens */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+  --ease-snappy: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --ease-smooth: ease-in-out;
+
+  /* Z-Index */
+  --z-background: -1;
+  --z-desktop: 0;
+  --z-window: 10;
+  --z-modal: 100;
+  --z-overlay: 1000;
+
+  /* Breakpoints */
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
+}

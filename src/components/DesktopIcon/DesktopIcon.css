@@ -1,0 +1,92 @@
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 90px;
+  cursor: pointer;
+  border-radius: 0;
+  transition: transform var(--duration-fast);
+  padding: var(--space-1);
+}
+
+.desktop-icon:hover {
+  transform: translateY(-4px);
+}
+
+.desktop-icon:active {
+  transform: translateY(2px) scale(0.95);
+}
+
+.desktop-icon-cartridge {
+  width: 56px;
+  height: 56px;
+  background-color: var(--color-surface);
+  border: var(--border-thick);
+  box-shadow: 4px 4px 0 0 rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-2);
+  transition: border-color 0.2s, background-color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.icon-asset-slot {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--color-primary);
+  border: none;
+}
+
+.desktop-icon:hover .desktop-icon-cartridge {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-light);
+}
+
+.desktop-icon.selected .desktop-icon-cartridge {
+  border-color: var(--color-secondary);
+  background-color: var(--warm-cream);
+  box-shadow: 0 0 0 2px var(--color-secondary), 4px 4px 0 0 rgba(0,0,0,0.4);
+}
+
+.desktop-icon.selected .icon-asset-slot {
+  color: var(--color-secondary);
+  background-color: rgba(255,255,255,0.2);
+}
+
+.desktop-icon-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--color-text-dark); /* Changed from cream to dark for better contrast on computer grey */
+  text-align: center;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.5); /* Lighter shadow */
+  line-height: 1.2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: relative;
+  min-height: 2em;
+}
+
+.label-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.desktop-icon.selected .desktop-icon-label {
+  color: var(--warm-cream);
+  background-color: var(--color-primary);
+  padding: 0 4px;
+  border: 1px solid var(--color-primary);
+  text-shadow: none;
+}
