@@ -7,14 +7,73 @@
   
   <!-- CSS -->
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/boot.css">
   <link rel="stylesheet" href="css/desktop.css" />
-  <link rel="stylesheet" href="css/windows.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
 </head>
 <body>
 
+  <!-- START SCREEN -->
+ <section id="start-screen">
+
+    <div class="arcade-start-frame">
+      <div class="arcade-start-stars" aria-hidden="true">*   +   *   +   *</div>
+      <div class="crt-content">
+
+            <!-- START -->
+            <div id="start-content" class="screen-state">
+
+                <div class="boot-logo">
+                    SWARA.EXE
+                </div>
+
+                <div class="boot-subtitle">
+                    PERSONAL PORTFOLIO SYSTEM
+                </div>
+
+                <button
+                    id="enter-system"
+                    class="enter-system"
+                >
+                    ENTER SYSTEM
+                </button>
+
+            </div>
+
+
+            <!-- LOADING -->
+            <div
+                id="loading-content"
+                class="screen-state hidden"
+            >
+
+                <div class="boot-logo">
+                    SWARA.EXE
+                </div>
+
+                <div class="loading-text">
+                    LOADING...
+                </div>
+
+                <div class="loading-bar">
+                    <div id="loading-progress"></div>
+                </div>
+
+                <div
+                    id="loading-percent"
+                    class="loading-percent"
+                >
+                    0%
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
   <!-- BOOT SEQUENCE -->
-  <div id="boot-sequence" class="boot-sequence surface-crt">
+  <div id="boot-sequence" class="boot-sequence surface-crt" style="display: none;">
     <div class="boot-content">
       <div class="boot-logo">SWARA.EXE</div>
       <div class="boot-lines">
@@ -35,234 +94,301 @@
     </div>
   </div>
 
-  <!-- DESKTOP ENVIRONMENT -->
-  <div id="desktop-environment" class="desktop surface-crt" style="display: none;">
-    <div class="desktop-background">
-      <div class="asset-slot sticker-slot sticker-1" title="Asset Slot: Sticker 1">[STICKER_01]</div>
-      <div class="asset-slot sticker-slot sticker-2" title="Asset Slot: Sticker 2">[BADGE_01]</div>
-    </div>
-    
-    <!-- ICONS -->
-    <div id="desktop-grid" class="desktop-grid">
-      <div class="desktop-icon" data-app="profile" tabindex="0">
-        <div class="desktop-icon-cartridge">
-          <div class="asset-slot icon-asset-slot">ID</div>
-        </div>
-        <div class="desktop-icon-label">
-          <div class="label-text">
-            <div>PLAYER</div>
-            <div>PROFILE</div>
-          </div>
-        </div>
-      </div>
-      <div class="desktop-icon" data-app="missions" tabindex="0">
-        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">LVL</div></div>
-        <div class="desktop-icon-label"><div class="label-text"><div>MISSION</div><div>SELECT</div></div></div>
-      </div>
-      <div class="desktop-icon" data-app="skills" tabindex="0">
-        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">NODE</div></div>
-        <div class="desktop-icon-label"><div class="label-text"><div>SKILL</div><div>TREE</div></div></div>
-      </div>
-      <div class="desktop-icon" data-app="quests" tabindex="0">
-        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">LOG</div></div>
-        <div class="desktop-icon-label"><div class="label-text"><div>QUEST</div><div>LOG</div></div></div>
-      </div>
-      <div class="desktop-icon" data-app="inventory" tabindex="0">
-        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">INV</div></div>
-        <div class="desktop-icon-label"><div class="label-text"><div>INVENTORY</div></div></div>
-      </div>
-      <div class="desktop-icon" data-app="extras" tabindex="0">
-        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">EXT</div></div>
-        <div class="desktop-icon-label"><div class="label-text"><div>EXTRAS.EXE</div></div></div>
-      </div>
-      <div class="desktop-icon" data-app="contact" tabindex="0">
-        <div class="desktop-icon-cartridge"><div class="asset-slot icon-asset-slot">MSG</div></div>
-        <div class="desktop-icon-label"><div class="label-text"><div>TRANSMISSION</div></div></div>
-      </div>
+  <!-- ARCADE GAME WORLD -->
+  <div id="desktop-environment" class="arcade-shell surface-crt" style="display: none;">
+    <div class="arcade-bg" aria-hidden="true">
+      <div class="arcade-grid"></div>
+      <div class="arcade-orb orb-pink"></div>
+      <div class="arcade-orb orb-blue"></div>
+      <div class="arcade-orb orb-green"></div>
+      <div class="arcade-orb orb-yellow"></div>
     </div>
 
-    <!-- HUD -->
-    <div class="desktop-hud hud-top-right">
-      <div class="color-primary">PLAYER 01</div>
-      <div class="color-success">SYSTEM ONLINE</div>
-    </div>
-    <div class="desktop-hud hud-center-right">
-      <div>STATUS: READY</div>
-      <div>XP: 0000</div>
-      <div>HIGH SCORE: ----</div>
-    </div>
-    <div class="desktop-hud hud-bottom-right">
-      <div>SWARA.EXE</div>
-      <div>v1.0.0</div>
-    </div>
-
-    <!-- WINDOWS AREA -->
-    <div class="desktop-windows-area">
-      
-      <!-- PROFILE WINDOW -->
-      <div id="window-profile" class="window" style="display: none; width: 700px; height: 550px;" data-theme="var(--pixel-pink)">
-        <div class="window-titlebar" style="background-color: var(--pixel-pink);">
-          <div class="window-title"><span style="margin-right: 8px;">[01]</span>PLAYER PROFILE.EXE</div>
-          <div class="window-controls">
-            <button class="window-btn minimize-btn">_</button>
-            <button class="window-btn close-btn">X</button>
-          </div>
-        </div>
-        <div class="window-content" style="border-top: 4px solid var(--pixel-pink);">
-          <div class="hero-layout">
-            <div class="avatar-col">
-              <div class="asset-slot avatar-slot">
-                <span>🖼️</span>
-                <span>[AVATAR_ASSET.PNG]</span>
-              </div>
-            </div>
-            <div class="info-col">
-              <div class="color-pink text-bold font-mono">PLAYER 01</div>
-              <h2 class="text-display name-display data-profile-name">SWARA</h2>
-              <div class="role-badge data-profile-role">ROLE PLACEHOLDER</div>
-              <div class="btn-group">
-                <button class="btn btn-primary" onclick="openWindow('missions')">VIEW MISSIONS</button>
-                <button class="btn btn-secondary" onclick="openWindow('contact')">TRANSMISSION</button>
-              </div>
-            </div>
-          </div>
-          <div class="content-grid">
-            <div class="content-box">
-              <div class="asset-slot tape-slot">[TAPE]</div>
-              <h3 class="text-display section-title">INTRODUCTION</h3>
-              <p class="data-profile-about"></p>
-            </div>
-            <div class="content-col">
-              <div class="content-box side-box border-pink">
-                <h3 class="text-display section-title color-pink">CURRENTLY LEARNING</h3>
-                <p class="data-profile-learning"></p>
-              </div>
-              <div class="content-box side-box border-blue">
-                <h3 class="text-display section-title color-blue">INTERESTS</h3>
-                <p class="data-profile-interests"></p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <header class="arcade-header">
+      <div class="hud-brand">
+        <span class="chip chip-pink">SWARA_01</span>
+        <span class="chip chip-green">ONLINE</span>
       </div>
 
-      <!-- MISSIONS WINDOW -->
-      <div id="window-missions" class="window" style="display: none; width: 750px; height: 500px;" data-theme="var(--arcade-purple)">
-        <div class="window-titlebar" style="background-color: var(--arcade-purple);">
-          <div class="window-title"><span style="margin-right: 8px;">[02]</span>MISSION SELECT.EXE</div>
-          <div class="window-controls">
-            <button class="window-btn minimize-btn">_</button>
-            <button class="window-btn close-btn">X</button>
-          </div>
-        </div>
-        <div class="window-content" style="border-top: 4px solid var(--arcade-purple);">
-          <div class="mission-layout">
-            <div class="mission-list">
-              <h2 class="text-display color-purple">MISSIONS</h2>
-              <button class="mission-btn active">1. PROJECT 1</button>
-              <button class="mission-btn">2. PROJECT 2</button>
-            </div>
-            <div class="mission-details">
-              <div class="asset-slot project-thumb-slot">
-                <span>🖼️</span>
-                <span>[PROJECT_THUMBNAIL.PNG]</span>
-              </div>
-              <div class="mission-header">
-                <h3 class="text-display color-dark">Project 1</h3>
-                <span class="tag">[COMPLETED]</span>
-              </div>
-              <div class="font-mono color-purple text-bold">WEB DEVELOPMENT</div>
-              <p>Description placeholder...</p>
-              <div class="tech-stack-title">TECH STACK:</div>
-              <div class="tech-stack-list">
-                <span class="tech-badge">HTML</span>
-                <span class="tech-badge">CSS</span>
-              </div>
-              <div class="btn-group mt-auto">
-                <button class="btn btn-purple">VIEW PROJECT</button>
-                <button class="btn btn-secondary">GITHUB</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <nav class="arcade-nav" aria-label="Game navigation">
+        <button type="button" class="nav-pill active" data-view="profile">Player Profile</button>
+        <button type="button" class="nav-pill" data-view="missions">Missions</button>
+        <button type="button" class="nav-pill" data-view="skills">Skills</button>
+        <button type="button" class="nav-pill" data-view="quests">Quest Log</button>
+        <button type="button" class="nav-pill" data-view="transmission">Transmission</button>
+      </nav>
 
-      <!-- SKILLS WINDOW -->
-      <div id="window-skills" class="window" style="display: none; width: 650px; height: 450px;" data-theme="var(--pixel-green)">
-        <div class="window-titlebar" style="background-color: var(--pixel-green);">
-          <div class="window-title"><span style="margin-right: 8px;">[03]</span>SKILL TREE.EXE</div>
-          <div class="window-controls">
-            <button class="window-btn minimize-btn">_</button>
-            <button class="window-btn close-btn">X</button>
+      <div class="hud-meta">
+        <span>SWARA.EXE</span>
+        <span>LV. 02</span>
+      </div>
+    </header>
+
+    <main class="arcade-stage">
+      <div class="level-banner" aria-hidden="true">CURRENT LEVEL // PLAYER HUB</div>
+
+      <section class="arcade-content" aria-label="Player profile">
+        <div class="profile-card">
+          <div class="profile-card__media">
+            <div class="avatar-frame">
+              <button
+  type="button"
+  class="avatar-flip"
+  data-avatar-flip
+  aria-label="Flip profile image"
+>
+  <span class="avatar-flip__inner">
+    <!-- FRONT: PIXEL CHARACTER -->
+    <span class="avatar-face avatar-face--pixel">
+      <img
+        src="assets/avatar/swara-pixel.png"
+        alt="Pixel character"
+        class="avatar-image"
+      />
+    </span>
+    <!-- BACK: REAL PHOTO -->
+    <span class="avatar-face avatar-face--photo">
+      <img
+        src="assets/avatar/swara-real.jpg"
+        alt="Swara"
+        class="avatar-image"
+      />
+    </span>
+  </span>
+</button>
+              <div class="status-pill">LEVEL 02</div>
+            </div>
           </div>
-        </div>
-        <div class="window-content" style="border-top: 4px solid var(--pixel-green);">
-          <div class="section-header">
-            <div class="asset-slot header-icon border-green color-green">🌳</div>
+
+          <div class="profile-card__info">
+            <p class="eyebrow">PLAYER 01</p>
+            <h1 class="data-profile-name">SWARA</h1>
+            <div class="role-badge data-profile-role">ROLE PLACEHOLDER</div>
+
+            <p class="profile-intro data-profile-about">
+              [ PLACEHOLDER ]
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat-panel stat-pink">
+                <span class="stat-label">CURRENTLY LEARNING</span>
+                <p class="data-profile-learning">[ PLACEHOLDER ]</p>
+              </div>
+              <div class="stat-panel stat-blue">
+                <span class="stat-label">INTERESTS</span>
+                <p class="data-profile-interests">[ PLACEHOLDER ]</p>
+              </div>
+            </div>
+
+            <div class="goal-panel">
+              <span class="goal-label">CAREER GOAL</span>
+              <p>Building creative digital experiences and growing into a developer who blends design, interaction, and problem-solving.</p>
+            </div>
+
+            <div class="profile-actions">
+              <a class="btn arcade-btn primary data-profile-project-link" href="#projects" target="_blank" rel="noreferrer">VIEW PROJECTS</a>
+              <a class="btn arcade-btn secondary data-profile-contact-link" href="#contact" target="_blank" rel="noreferrer">CONTACT</a>
+            </div>
+          </div>
+        </div> 
+<!--MISSIONS -->
+        <section class="game-view missions-view" data-view-panel="missions" aria-label="Mission map" hidden>
+          <div class="view-heading">
             <div>
-              <h2 class="text-display color-dark">SKILL COLLECTION</h2>
-              <p class="font-mono text-bold color-green">ACQUIRED ABILITIES & TECH</p>
+              <p class="eyebrow">WORLD SELECT</p>
+              <h1>MISSION MAP</h1>
+              <p class="view-subtitle">Choose a level and inspect the current mission briefing.</p>
+            </div>
+            <span class="map-counter"><span data-mission-count>00</span> LEVELS</span>
+          </div>
+          <div class="mission-map" data-mission-map></div>
+          <div class="mission-briefing" data-mission-briefing aria-live="polite">
+            <div class="briefing-empty">
+              <span class="pixel-star">★</span>
+              <p>SELECT A MISSION TO OPEN ITS BRIEFING</p>
             </div>
           </div>
-          <div class="skills-grid">
-            <!-- Will be hydrated by JS, hardcoding one for structure -->
-            <div class="skill-group border-pink">
-              <h3 class="skill-group-title bg-pink">WEB DEVELOPMENT</h3>
-              <div class="skill-badges">
-                <div class="skill-badge"><div class="asset-slot badge-icon bg-pink"></div> HTML</div>
-                <div class="skill-badge"><div class="asset-slot badge-icon bg-pink"></div> CSS</div>
-                <div class="skill-badge"><div class="asset-slot badge-icon bg-pink"></div> JAVASCRIPT</div>
-              </div>
+          <button type="button" class="map-back-button" data-return-profile>← RETURN TO PLAYER PROFILE</button>
+        </section>
+
+        <section class="game-view skills-view" data-view-panel="skills" aria-label="Skill tree" hidden>
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">UPGRADE SCREEN</p>
+              <h1>SKILL TREE</h1>
             </div>
-            <div class="skill-group border-blue">
-              <h3 class="skill-group-title bg-blue">CORE PROGRAMMING</h3>
-              <div class="skill-badges">
-                <div class="skill-badge"><div class="asset-slot badge-icon bg-blue"></div> Python</div>
-                <div class="skill-badge"><div class="asset-slot badge-icon bg-blue"></div> Java</div>
-              </div>
-            </div>
+            <span class="map-counter">ABILITIES <strong data-skill-count>00</strong></span>
           </div>
+          <div class="skill-tree" data-skill-tree></div>
+          <div class="skill-detail" data-skill-detail aria-live="polite">
+           
+          </div>
+          <button type="button" class="map-back-button" data-return-profile>← RETURN TO PLAYER PROFILE</button>
+        </section>
+
+        <section class="game-view quest-view" data-view-panel="quests" aria-label="Quest log" hidden>
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow">ADVENTURE JOURNAL</p>
+              <h1>QUEST LOG</h1>
+              <p class="view-subtitle">A record of the player journey so far.</p>
+            </div>
+            <span class="map-counter"><span data-quest-count>00</span> QUESTS</span>
+          </div>
+          <div class="quest-journal" data-quest-log></div>
+          <button type="button" class="map-back-button" data-return-profile>← RETURN TO PLAYER PROFILE</button>
+        </section>
+
+   <section
+  class="game-view transmission-view"
+  data-view-panel="transmission"
+  aria-label="Transmission terminal"
+  hidden
+>
+  <div class="view-heading">
+    <div>
+      <p class="eyebrow">FINAL LEVEL</p>
+      <h1>TRANSMISSION</h1>
+      <p class="view-subtitle">
+        You found the communication station. Choose an available channel.
+      </p>
+    </div>
+
+    <span class="map-counter">FINAL STAGE</span>
+  </div>
+
+  <div class="transmission-terminal">
+
+    <div class="transmission-screen">
+      <div class="transmission-screen-content">
+
+        <p class="transmission-screen-label">
+          SWARA.EXE // COMMUNICATION LINK
+        </p>
+
+        <h2>TRANSMISSION READY</h2>
+
+        <p>
+          Want to connect? Pick a channel below.
+        </p>
+
+        <div class="transmission-channels">
+
+          <a
+            href="mailto:swaradesai1229@gmail.com"
+            class="channel-switch"
+          >
+            <span>✉</span>
+            <strong>EMAIL</strong>
+            <p>SEND MESSAGE</p>
+          </a>
+
+          <a
+            href="https://github.com/swaradesai29"
+            target="_blank"
+            rel="noopener"
+            class="channel-switch"
+          >
+            <span>◆</span>
+            <strong>GITHUB</strong>
+            <p>VIEW PROJECTS</p>
+          </a>
+
+          <a
+            href="https://www.https://www.linkedin.com/in/swara-desai-6019803b4/"
+            target="_blank"
+            rel="noopener"
+            class="channel-switch"
+          >
+            <span>●</span>
+            <strong>LINKEDIN</strong>
+           <p>CONNECT</p>
+          </a>
+
         </div>
+
+      </div>
+    </div>
+
+    <div class="transmission-controls">
+
+      <div
+        class="transmission-dpad"
+        aria-hidden="true"
+      ></div>
+
+      <div
+        class="transmission-start-select"
+        aria-hidden="true"
+      >
+        <span></span>
+        <span></span>
+      </div>
+
+      <div
+        class="transmission-buttons"
+        aria-hidden="true"
+      >
+        <span class="transmission-button"></span>
+        <span class="transmission-button"></span>
       </div>
 
     </div>
 
-    <!-- START MENU -->
-    <div id="start-menu" class="start-menu hidden">
-      <div class="start-menu-sidebar">
-        <span class="sidebar-text">SWARA.EXE</span>
-      </div>
-      <div class="start-menu-items">
-        <div class="start-menu-item" data-app="profile">
-          <span class="start-menu-item-icon">👤</span>
-          <span class="start-menu-item-text">PLAYER PROFILE</span>
-        </div>
-        <div class="start-menu-item" data-app="missions">
-          <span class="start-menu-item-icon">🎮</span>
-          <span class="start-menu-item-text">MISSION SELECT</span>
-        </div>
-      </div>
+    <div
+      class="transmission-speaker"
+      aria-hidden="true"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
     </div>
 
-    <!-- TASKBAR -->
-    <div class="taskbar">
-      <div class="taskbar-start">
-        <button id="start-btn" class="btn btn-accent start-btn">SWARA.EXE</button>
+  </div>
+
+  <button
+    type="button"
+    class="map-back-button"
+    data-return-profile
+  >
+    ← RETURN TO PLAYER PROFILE
+  </button>
+</section> 
+</section>
+
+    <div class="companion-slot companion-profile" aria-label="Companion character">
+  <img
+    src="assets/avatar/companion-profile.png"
+    class="companion-image"
+    alt="Pixel companion"
+  />
+  <span class="companion-shadow" aria-hidden="true"></span>
+</div>
+    </main>
+
+    <footer class="arcade-footer">
+      <div class="footer-item">
+        <span class="footer-label">AREA</span>
+        <strong>PLAYER HUB</strong>
       </div>
-      <div id="taskbar-windows" class="taskbar-windows">
-        <!-- JS hydrated -->
+      <div class="footer-item">
+        <span class="footer-label">SYSTEM</span>
+        <strong>LIVE</strong>
       </div>
-      <div class="taskbar-tray">
-        <span class="tray-player">P1</span>
-        <span class="tray-status">ON</span>
-        <span id="tray-time" class="tray-time"></span>
+      <div class="footer-item">
+        <span class="footer-label">MODE</span>
+        <strong>CREATIVE</strong>
       </div>
-    </div>
+    </footer>
   </div>
 
   <!-- Scripts -->
   <script src="js/data.js"></script>
-  <script src="js/windows.js"></script>
   <script src="js/boot.js"></script>
   <script src="js/main.js"></script>
 </body>

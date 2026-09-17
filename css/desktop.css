@@ -1,142 +1,2190 @@
-/* Desktop Environment */
-.desktop {
+.arcade-shell {
   position: relative;
-  width: 100vw;
-  height: 100vh;
-  overflow: hidden;
+  width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #10182b;
+  color: #f9f5ff;
 }
 
-.desktop-background {
+
+.arcade-bg {
   position: absolute;
   inset: 0;
-  background-color: var(--computer-grey);
-  background-image: radial-gradient(var(--crt-black) 1px, transparent 1px);
-  background-size: 24px 24px;
-  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #172344 0%, #243b5b 54%, #142238 100%);
 }
 
-.sticker-slot {
+.arcade-bg::before {
+  content: "";
   position: absolute;
-  border-radius: var(--radius-sm);
+  inset: 0;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(circle, #fff6c7 0 2px, transparent 2.5px),
+    radial-gradient(circle, #8fe8ff 0 1.5px, transparent 2px),
+    radial-gradient(circle, #ffde59 0 1.5px, transparent 2px);
+  background-position: 8% 16%, 47% 23%, 82% 12%;
+  background-size: 170px 130px, 230px 180px, 310px 210px;
 }
-.sticker-1 { top: 10%; right: 15%; width: 120px; height: 120px; transform: rotate(5deg); }
-.sticker-2 { bottom: 20%; right: 5%; width: 80px; height: 80px; transform: rotate(-10deg); }
 
-.desktop-grid {
+.arcade-bg::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 76px;
+  border-top: 4px solid #54f3a9;
+  background:
+    linear-gradient(135deg, transparent 25%, rgba(84, 243, 169, 0.12) 25% 50%, transparent 50% 75%, rgba(84, 243, 169, 0.12) 75%) 0 0 / 34px 34px,
+    #14283a;
+  box-shadow: 0 -8px 0 rgba(11, 20, 35, 0.35);
+}
+
+.arcade-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+  opacity: 0.18;
+  mask-image: linear-gradient(180deg, transparent 0%, black 28%, black 78%, transparent 100%);
+}
+
+.arcade-orb {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 4px solid rgba(11, 20, 35, 0.65);
+  box-shadow: 34px 18px 0 -4px currentColor, 68px -4px 0 -8px currentColor;
+  opacity: 0.58;
+}
+
+.orb-pink { color: #ff4fa8; background: #ff4fa8; top: 16%; right: 8%; }
+.orb-blue { color: #8fe8ff; background: #8fe8ff; bottom: 23%; left: 6%; }
+.orb-green { color: #54f3a9; background: #54f3a9; bottom: 16%; right: 18%; }
+.orb-yellow { color: #ffde59; background: #ffde59; left: 42%; top: 22%; }
+
+.arcade-header,
+.arcade-stage,
+.arcade-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.arcade-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.42rem 1rem;
+  position: relative;
+  z-index: 1;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.16);
+  background: rgba(12, 20, 37, 0.94);
+  box-shadow: 0 4px 0 rgba(11, 20, 35, 0.35);
+}
+
+.hud-brand,
+.hud-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.hud-brand,
+.hud-meta,
+.menu-label,
+.panel-label,
+.goal-label,
+.footer-label,
+.eyebrow,
+.stat-label,
+.nav-pill,
+.chip {
+  font-family: "Courier New", monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 27px;
+  padding: 0.22rem 0.55rem;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.chip-pink { background: #ff4fa8; color: #140d2d; }
+.chip-green { background: #54f3a9; color: #111827; }
+
+.arcade-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  flex: 1;
+}
+
+.nav-pill {
+  min-height: 32px;
+  background: #18243d;
+  color: #f7f3ff;
+  border: 3px solid #314663;
+  padding: 0.28rem 0.52rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #0b1423;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.nav-pill:hover {
+  background: #284564;
+  border-color: #8fe8ff;
+  color: #ffffff;
+}
+
+.nav-pill.active {
+  background: #ff4fa8;
+  border-color: #ff4fa8;
+  color: #17131d;
+  box-shadow: 3px 3px 0 #0b1423;
+}
+
+.hud-meta {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #9cebff;
+}
+
+.arcade-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  width: min(1440px, calc(100% - 2rem));
+  margin: 0.7rem auto 0;
+  padding-bottom: 1.8rem;
+  flex: 1;
+}
+
+.level-banner {
+  color: #ffde59;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+
+.arcade-menu,
+.arcade-panel {
   display: flex;
   flex-direction: column;
-  flex-wrap: wrap;
-  align-content: flex-start;
-  padding: var(--space-4);
-  height: calc(100vh - 48px);
-  gap: var(--space-4) var(--space-2);
-  z-index: 10;
-  position: relative;
+  gap: 1rem;
 }
 
-.desktop-windows-area {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 48px;
-  pointer-events: none;
-  z-index: 20;
+.menu-card,
+.panel-card {
+  background: rgba(12, 14, 27, 0.82);
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(26, 22, 48, 0.9), 8px 8px 0 rgba(0, 0, 0, 0.3);
 }
-.desktop-windows-area > * { pointer-events: auto; }
 
-/* Desktop Icons */
-.desktop-icon {
+.menu-card {
+  padding: 1rem 0.9rem;
+}
+
+.menu-label,
+.panel-label,
+.footer-label,
+.goal-label,
+.eyebrow,
+.stat-label {
+  font-size: 0.62rem;
+  margin: 0;
+  color: #9cebff;
+}
+
+.menu-card ul {
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.menu-card li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  color: #e8ebff;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.menu-card strong {
+  color: #ffde59;
+}
+
+.arcade-content {
+  min-width: 0;
+}
+
+.arcade-content > [hidden] {
+  display: none !important;
+}
+
+.profile-card {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.88fr) minmax(0, 1.4fr);
+  gap: 1.5rem;
+  width: min(1100px, 90%);
+  min-height: 520px;
+  margin: 0 auto;
+  min-height: 100%;
+  padding: 1.35rem;
+  background: rgba(15, 17, 31, 0.82);
+  border: 4px solid #ff4fa8;
+  box-shadow: 0 0 0 3px rgba(45, 31, 74, 0.8), 10px 10px 0 rgba(0, 0, 0, 0.2);
+}
+
+.profile-card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-frame {
+  width: min(100%, 260px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 90px;
-  cursor: pointer;
-  transition: transform var(--duration-fast);
-  padding: var(--space-1);
+  gap: 0.9rem;
 }
-.desktop-icon:hover { transform: translateY(-4px); }
-.desktop-icon-cartridge {
-  width: 56px; height: 56px;
-  background-color: var(--color-surface);
-  border: var(--border-thick);
-  box-shadow: 4px 4px 0 0 rgba(0,0,0,0.4);
-  display: flex; align-items: center; justify-content: center;
-  margin-bottom: var(--space-2);
+
+.avatar-flip {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 900px;
+}
+
+.avatar-flip__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.avatar-flip.is-flipped .avatar-flip__inner {
+  transform: rotateY(180deg);
+}
+
+.avatar-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 4px solid #fdf1ff;
+  background: #302047;
+  box-shadow: 12px 12px 0 #170d22;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.avatar-face::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  z-index: 2;
+
+  pointer-events: none;
+}
+
+.avatar-face--pixel {
+  background: linear-gradient(135deg, #ff5ca8 0%, #ffc868 45%, #78ddff 100%);
+}
+
+.avatar-face--photo {
+  transform: rotateY(180deg);
+  background: #f3ebd8;
+}
+
+.avatar-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.avatar-placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  color: #130b1f;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.avatar-placeholder--pixel {
+  background: linear-gradient(135deg, #ff5ca8 0%, #ffc868 45%, #78ddff 100%);
+}
+
+.avatar-placeholder--photo {
+  background: #f3ebd8;
+  color: #302047;
+}
+
+.avatar-face--pixel img {
+  opacity: 0.8;
+}
+
+.avatar-face--photo img {
+  image-rendering: auto;
+}
+
+.avatar-flip__cue {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  padding: 0.25rem 0.35rem;
+  background: #ffde59;
+  color: #17131d;
+  font-family: "Courier New", monospace;
+  font-size: 0.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  pointer-events: none;
+}
+
+.avatar-flip:focus-visible {
+  outline: 3px solid #8fe8ff;
+  outline-offset: 5px;
+}
+
+.avatar-shell {
+  width: 220px;
+  height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #ff5ca8 0%, #ffc868 45%, #78ddff 100%);
+  border: 4px solid #fdf1ff;
+  box-shadow: 12px 12px 0 #170d22;
   position: relative;
 }
-.desktop-icon-cartridge::after {
-  content: ""; position: absolute; top: 4px; right: -6px; width: 4px; height: 16px;
-  border-left: 2px solid var(--color-border); border-right: 2px solid var(--color-border);
-}
-.icon-asset-slot {
-  width: 100%; height: 100%; background-color: rgba(0,0,0,0.05);
-  font-family: var(--font-display); font-size: 1rem; font-weight: bold; color: var(--color-primary); border: none;
-}
-.desktop-icon.selected .desktop-icon-cartridge {
-  border-color: var(--color-secondary); background-color: var(--warm-cream);
-  box-shadow: 0 0 0 2px var(--color-secondary), 4px 4px 0 0 rgba(0,0,0,0.4);
-}
-.desktop-icon-label {
-  font-family: var(--font-display); font-size: 0.75rem; color: var(--color-text-dark);
-  text-align: center; text-shadow: 1px 1px 0 rgba(255,255,255,0.5); line-height: 1.2;
-}
-.desktop-icon.selected .desktop-icon-label {
-  color: var(--warm-cream); background-color: var(--color-primary);
-  padding: 0 4px; border: 1px solid var(--color-primary); text-shadow: none;
+
+.avatar-shell::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 3px solid rgba(21, 18, 29, 0.7);
 }
 
-/* HUD */
-.desktop-hud {
-  position: absolute; font-family: var(--font-display); font-size: 0.8rem;
-  color: var(--color-text-muted); text-transform: uppercase; text-align: right;
-  line-height: 1.4; pointer-events: none; z-index: 15;
+.avatar-mark {
+  position: relative;
+  z-index: 1;
+  font-family: "Courier New", monospace;
+  font-size: 4rem;
+  font-weight: 900;
+  color: #130b1f;
 }
-.hud-top-right { top: var(--space-4); right: var(--space-4); font-size: 0.9rem; font-weight: bold; }
-.hud-center-right { top: 50%; right: var(--space-4); transform: translateY(-50%); background-color: rgba(11, 11, 18, 0.5); padding: var(--space-2); border: 1px solid var(--color-border-light); }
-.hud-bottom-right { bottom: calc(48px + var(--space-4)); right: var(--space-4); opacity: 0.5; }
 
-/* Taskbar */
-.taskbar {
-  position: absolute; bottom: 0; left: 0; right: 0; height: 48px;
-  background-color: var(--computer-grey); border-top: var(--border-thick);
-  display: flex; align-items: center; padding: 0 var(--space-1); z-index: 100;
-  box-shadow: 0 -4px 0 0 rgba(0,0,0,0.3);
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 0.5rem 0.8rem;
+  background: #54f3a9;
+  border: 3px solid rgba(17, 17, 17, 0.7);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+  color: #150d25;
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.taskbar-start { margin-right: var(--space-2); }
-.taskbar-windows { flex-grow: 1; display: flex; gap: var(--space-1); overflow-x: auto; padding: 0 var(--space-1); -ms-overflow-style: none; scrollbar-width: none; }
-.taskbar-window-btn {
-  background-color: var(--warm-cream); color: var(--color-text-dark); border: var(--border-medium);
-  padding: 4px var(--space-2); font-family: var(--font-display); font-size: 0.8rem; font-weight: bold;
-  white-space: nowrap; max-width: 150px; overflow: hidden; text-overflow: ellipsis; cursor: pointer;
-  box-shadow: 2px 2px 0 0 var(--color-border); display: flex; align-items: center; gap: 4px;
-}
-.taskbar-window-btn.active {
-  background-color: var(--color-border); color: var(--warm-cream);
-  box-shadow: inset 2px 2px 0 0 rgba(0,0,0,0.8); transform: translate(1px, 1px);
-}
-.taskbar-tray {
-  display: flex; align-items: center; gap: var(--space-3); padding: 0 var(--space-3);
-  border: var(--border-medium); background-color: var(--crt-black);
-  box-shadow: inset 2px 2px 0 0 rgba(0,0,0,0.5), 1px 1px 0 0 #fff; height: 32px;
-}
-.tray-player { color: var(--color-primary); font-weight: bold; font-family: var(--font-mono); font-size: 0.8rem; }
-.tray-status { color: var(--color-success); font-weight: bold; font-family: var(--font-mono); font-size: 0.8rem; }
-.tray-time { color: var(--color-secondary); font-family: var(--font-mono); font-size: 0.8rem; }
 
-/* Start Menu */
-.start-menu {
-  position: absolute; bottom: 48px; left: 0; width: 300px;
-  background-color: var(--computer-grey); border: var(--border-thick);
-  border-bottom: none; display: flex; z-index: 99; transform-origin: bottom left;
+.profile-card__info {
+  min-width: 0;
 }
-.start-menu.hidden { display: none; }
-.start-menu-sidebar {
-  width: 40px; background-color: var(--color-secondary); display: flex; align-items: flex-end;
-  padding-bottom: var(--space-4); border-right: var(--border-medium);
+
+.eyebrow {
+  margin-bottom: 0.4rem;
+  color: #ff94d3;
+  font-weight: 700;
 }
-.sidebar-text { writing-mode: vertical-rl; transform: rotate(180deg); color: var(--warm-cream); font-family: var(--font-display); font-weight: bold; font-size: 1.2rem; }
-.start-menu-items { flex-grow: 1; padding: var(--space-1); background-color: var(--warm-cream); }
-.start-menu-item { display: flex; align-items: center; padding: var(--space-2); cursor: pointer; }
-.start-menu-item:hover { background-color: var(--color-secondary); color: var(--warm-cream); }
-.start-menu-item-icon { font-size: 1.5rem; margin-right: var(--space-2); }
-.start-menu-item-text { font-family: var(--font-body); font-weight: bold; font-size: 0.9rem; }
+
+.profile-card__info h1 {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  font-size: clamp(2.8rem, 4vw, 4.3rem);
+  line-height: 0.9;
+  letter-spacing: 0.06em;
+  color: #fff6ff;
+  text-transform: uppercase;
+}
+
+.role-badge {
+  display: inline-block;
+  margin: 0.8rem 0 1rem;
+  background: #ff4fa8;
+  color: #130d22;
+  border: 3px solid rgba(0, 0, 0, 0.35);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+  padding: 0.5rem 0.8rem;
+  font-family: "Courier New", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.profile-intro {
+  margin: 0 0 1.1rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  color: rgba(245, 240, 255, 0.9);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.stat-panel {
+  padding: 0.8rem 0.9rem;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  min-height: 130px;
+}
+
+.stat-pink { background: rgba(255, 79, 168, 0.12); border-color: rgba(255, 79, 168, 0.5); }
+.stat-blue { background: rgba(84, 160, 255, 0.12); border-color: rgba(84, 160, 255, 0.5); }
+
+.stat-panel p {
+  margin: 0.55rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: #f3f0ff;
+}
+
+.goal-panel {
+  background: rgba(255, 222, 89, 0.08);
+  border: 2px solid rgba(255, 222, 89, 0.48);
+  padding: 0.85rem 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.goal-panel p {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #fff3c8;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn.arcade-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.85rem 1.2rem;
+  border: 3px solid #0b1423;
+  box-shadow: 5px 5px 0 #0b1423;
+  text-decoration: none;
+  color: #140d2d;
+  background: #ffffff;
+  font-family: "Courier New", monospace;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.btn.arcade-btn:hover {
+  border-color: #8fe8ff;
+  color: #10182b;
+}
+
+.btn.arcade-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+}
+
+.btn.arcade-btn.primary {
+  background: #ff4fa8;
+}
+
+.btn.arcade-btn.secondary {
+  background: #8fe8ff;
+}
+
+.game-view {
+  min-height: 100%;
+  padding: 0.75rem 0;
+}
+
+.view-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.view-heading h1 {
+  margin: 0.15rem 0 0.35rem;
+  color: #fff6ff;
+  font-family: "Courier New", monospace;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  text-shadow: 3px 3px 0 #ff4fa8;
+}
+
+.view-subtitle {
+  margin: 0;
+  color: #dcd9f0;
+  font-size: 0.88rem;
+}
+
+.map-counter {
+  flex: 0 0 auto;
+  padding: 0.55rem 0.7rem;
+  border: 3px solid #ffde59;
+  background: #211735;
+  color: #ffde59;
+  font-family: "Courier New", monospace;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+
+/* =========================================
+   MISSIONS
+   ========================================= */
+
+.missions-view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.9fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.missions-view .view-heading {
+  grid-column: 1 / -1;
+}
+
+
+/* ---------- MISSION MAP ---------- */
+
+.mission-map {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+
+  min-height: 430px;
+  padding: 1.5rem;
+
+  background: #17132a;
+  border: 3px dashed rgba(143, 232, 255, 0.42);
+
+  overflow: hidden;
+}
+
+
+/* Decorative map path */
+
+.mission-map::before {
+  content: "";
+  position: absolute;
+
+  left: 50%;
+  top: 35px;
+  bottom: 35px;
+
+  width: 0;
+
+  border-left: 4px dotted #ffde59;
+
+  opacity: 0.55;
+
+  transform: translateX(-50%);
+}
+
+
+/* ---------- MISSION NODES ---------- */
+
+.mission-node {
+  position: relative;
+  z-index: 1;
+
+  width: 72%;
+  min-height: 75px;
+
+  padding: 0.75rem 1rem;
+
+  border: 4px solid #ff4fa8;
+  background: #2a1735;
+  color: #fff6ff;
+
+  cursor: pointer;
+  text-align: left;
+
+  box-shadow: 6px 6px 0 #0d0a17;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+
+/* Zig-zag the levels */
+
+.mission-node:nth-child(even) {
+  align-self: flex-end;
+}
+
+.mission-node--blue {
+  border-color: #8fe8ff;
+  background: #14283b;
+}
+
+
+.mission-node:hover,
+.mission-node.selected {
+  transform: translateY(-4px);
+  background: #42203f;
+}
+
+.mission-node--blue:hover,
+.mission-node--blue.selected {
+  background: #1d4660;
+}
+
+
+/* Little connector from node to map path */
+
+.mission-node::before {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+
+  width: 1.5rem;
+
+  border-top: 3px dotted #ffde59;
+
+  transform: translateY(-50%);
+}
+
+.mission-node:nth-child(odd)::before {
+  right: -1.5rem;
+}
+
+.mission-node:nth-child(even)::before {
+  left: -1.5rem;
+}
+
+
+/* ---------- MISSION TEXT ---------- */
+
+.mission-number,
+.mission-node-status,
+.briefing-kicker,
+.skill-node-xp,
+.skill-branch-header span:last-child {
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.mission-number {
+  display: block;
+  margin-bottom: 0.35rem;
+
+  color: #ffde59;
+  font-weight: 800;
+}
+
+.mission-node-title,
+.mission-node strong {
+  display: block;
+
+  max-width: 80%;
+  margin-bottom: 0.4rem;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.3;
+
+  text-transform: uppercase;
+}
+
+.mission-node-status {
+  color: #b9f9d9;
+}
+
+
+/* ---------- MAP DECORATIONS ---------- */
+
+.mission-flag,
+.mission-coin {
+  position: absolute;
+  color: #ffde59;
+  font-size: 1.1rem;
+}
+
+.mission-flag {
+  top: 0.6rem;
+  right: 0.7rem;
+}
+
+.mission-coin {
+  right: 0.8rem;
+  bottom: 0.55rem;
+  color: #ffca4b;
+}
+
+
+/* =========================================
+   MISSION BRIEFING
+   ========================================= */
+
+.mission-briefing {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+
+  gap: 1.2rem;
+  align-items: center;
+
+  min-height: 430px;
+  margin-top: 0;
+  padding: 1.5rem;
+
+  border: 4px solid #54f3a9;
+  background: #101524;
+
+  box-shadow: 6px 6px 0 #0b0a13;
+}
+
+
+/* Animation */
+
+.briefing-pop,
+.skill-detail-pop {
+  animation: arcade-pop 0.28s steps(3, end);
+}
+
+@keyframes arcade-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ---------- EMPTY BRIEFING ---------- */
+
+.briefing-empty {
+  grid-column: 1 / -1;
+
+  display: grid;
+  place-items: center;
+  gap: 0.4rem;
+
+  min-height: 110px;
+
+  color: #aaa8c0;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+
+  text-align: center;
+}
+
+.pixel-star {
+  color: #ffde59;
+  font-size: 2rem;
+}
+
+
+/* ---------- BRIEFING ART ---------- */
+
+.briefing-art {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.5rem;
+
+  min-height: 150px;
+
+  border: 3px solid #ffde59;
+  background: #30234a;
+
+  color: #ffde59;
+  font-size: 1.35rem;
+}
+
+.briefing-art span:nth-child(2) {
+  color: #ff4fa8;
+  font-size: 2rem;
+}
+
+
+/* ---------- BRIEFING CONTENT ---------- */
+
+.briefing-copy {
+  min-width: 0;
+}
+
+.briefing-copy h2,
+.skill-detail h2 {
+  margin: 0.25rem 0 0.5rem;
+
+  color: #fff6ff;
+
+  font-family: "Courier New", monospace;
+  font-size: 1.5rem;
+
+  text-transform: uppercase;
+}
+
+.briefing-kicker {
+  margin: 0;
+  color: #9cebff;
+}
+
+.briefing-status,
+.skill-detail-badge {
+  display: inline-block;
+
+  padding: 0.3rem 0.5rem;
+
+  background: #54f3a9;
+  color: #101522;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.briefing-objective,
+.briefing-category,
+.skill-description,
+.skill-related {
+  margin: 0.7rem 0 0;
+
+  color: #ece9fa;
+
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.briefing-objective strong,
+.briefing-category strong,
+.skill-related strong {
+  color: #ffde59;
+}
+
+
+/* ---------- TECH TAGS ---------- */
+
+.tech-chips,
+.briefing-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+
+  margin-top: 0.8rem;
+}
+
+.tech-chip {
+  padding: 0.35rem 0.5rem;
+
+  border: 2px solid #8fe8ff;
+
+  color: #8fe8ff;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.65rem;
+}
+
+
+/* ---------- LINKS ---------- */
+
+.briefing-link {
+  padding: 0.55rem 0.7rem;
+
+  border: 3px solid #ff4fa8;
+
+  color: #fff6ff;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.66rem;
+  font-weight: 800;
+
+  text-decoration: none;
+}
+
+.briefing-link--blue {
+  border-color: #8fe8ff;
+}
+
+
+/* ---------- BACK BUTTON ---------- */
+
+.missions-view .map-back-button {
+  grid-column: 1 / -1;
+}
+
+.map-back-button {
+  margin-top: 0.5rem;
+
+  padding: 0.65rem 0.8rem;
+
+  border: 3px solid rgba(255, 255, 255, 0.18);
+
+  background: transparent;
+  color: #dcd9f0;
+
+  cursor: pointer;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 800px) {
+
+  .missions-view {
+    grid-template-columns: 1fr;
+  }
+
+  .missions-view .view-heading,
+  .missions-view .map-back-button {
+    grid-column: auto;
+  }
+
+  .mission-map {
+    min-height: auto;
+    padding: 1rem;
+
+    gap: 0.8rem;
+  }
+
+  .mission-map::before {
+    left: 1.5rem;
+    top: 25px;
+    bottom: 25px;
+  }
+
+  .mission-node,
+  .mission-node:nth-child(even),
+  .mission-node--blue {
+    width: calc(100% - 1.5rem);
+
+    align-self: flex-end;
+  }
+
+  .mission-node::before,
+  .mission-node:nth-child(odd)::before,
+  .mission-node:nth-child(even)::before {
+    left: -1.5rem;
+    right: auto;
+  }
+
+  .mission-briefing {
+    grid-template-columns: 1fr;
+
+    min-height: auto;
+    padding: 1rem;
+  }
+
+  .briefing-art {
+    min-height: 90px;
+  }
+
+  .briefing-copy h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* =========================================
+   SKILL TREE
+   ========================================= */
+
+.skill-tree {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+
+  width: 100%;
+  padding: 1.5rem;
+
+  background: rgba(23, 19, 42, 0.58);
+  border: 3px dashed rgba(255, 222, 89, 0.55);
+
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   ROOT NODE
+   ========================================= */
+
+.skill-tree-root {
+  position: relative;
+  z-index: 2;
+
+  justify-self: center;
+
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+
+  width: min(170px, 100%);
+  padding: 0.75rem 1rem;
+
+  border: 4px solid #ffde59;
+  background: #35254a;
+  color: #fff6ff;
+
+  box-shadow: 5px 5px 0 #0b0a13;
+
+  font-family: "Courier New", monospace;
+  text-transform: uppercase;
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+.skill-tree-root strong {
+  color: #ffde59;
+  font-size: 1.05rem;
+}
+
+.skill-tree-root-label {
+  color: #ff9ad9;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+}
+
+.skill-tree-root-core {
+  color: #ffde59;
+  font-size: 1.1rem;
+}
+
+.skill-tree-root > span:last-child {
+  color: #8fe8ff;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+}
+
+
+/* Root → major branch */
+
+.skill-tree-root-path {
+  position: absolute;
+
+  top: 100%;
+  left: 50%;
+
+  width: 0;
+  height: 1.25rem;
+
+  border-left: 3px solid #ffde59;
+
+  transform: translateX(-50%);
+}
+
+
+/* =========================================
+   MAJOR BRANCHES
+   ========================================= */
+
+.skill-major-grid {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 2rem;
+
+  padding-top: 1.25rem;
+}
+
+
+/* Horizontal connector between branches */
+
+.skill-major-grid::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 25%;
+  right: 25%;
+
+  height: 3px;
+
+  background: #ffde59;
+}
+
+
+/* Vertical connector from root */
+
+.skill-major-grid::after {
+  content: "";
+
+  position: absolute;
+
+  top: -1.25rem;
+  left: 50%;
+
+  height: 1.25rem;
+
+  border-left: 3px solid #ffde59;
+
+  transform: translateX(-50%);
+}
+
+
+/* =========================================
+   MAJOR SKILL GROUP
+   ========================================= */
+
+.skill-major {
+  position: relative;
+
+  display: grid;
+  gap: 1rem;
+
+  min-width: 0;
+
+  padding: 1rem;
+
+  border: 3px solid #ff4fa8;
+  background: rgba(255, 79, 168, 0.07);
+
+  box-sizing: border-box;
+}
+
+
+/* Major branch connector */
+
+.skill-major::before {
+  content: "";
+
+  position: absolute;
+
+  top: -1.25rem;
+  left: 50%;
+
+  height: 1.25rem;
+
+  border-left: 3px solid #ff4fa8;
+
+  transform: translateX(-50%);
+}
+
+.skill-major--blue {
+  border-color: #8fe8ff;
+  background: rgba(143, 232, 255, 0.07);
+}
+
+.skill-major--blue::before {
+  border-color: #8fe8ff;
+}
+
+
+/* =========================================
+   MAJOR NODE
+   ========================================= */
+
+.skill-major-node {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+
+  width: 100%;
+  min-height: 65px;
+
+  padding: 0.7rem 0.8rem;
+
+  border: 3px solid #ff4fa8;
+  background: #3d2241;
+  color: #fff6ff;
+
+  cursor: pointer;
+
+  box-shadow: 4px 4px 0 #0b0a13;
+
+  font-family: "Courier New", monospace;
+  text-align: center;
+  text-transform: uppercase;
+
+  box-sizing: border-box;
+}
+
+.skill-major--blue .skill-major-node {
+  border-color: #8fe8ff;
+  background: #1c3b4c;
+}
+
+.skill-major-node strong {
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+.skill-major-node > span:last-child {
+  color: #ffde59;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+}
+
+
+/* Major node → groups */
+
+.skill-major-path {
+  position: absolute;
+
+  top: 5.1rem;
+  left: 50%;
+
+  width: 0;
+  height: 1rem;
+
+  border-left: 3px solid #ff4fa8;
+
+  transform: translateX(-50%);
+}
+
+.skill-major--blue .skill-major-path {
+  border-color: #8fe8ff;
+}
+
+
+/* =========================================
+   SKILL GROUPS
+   ========================================= */
+
+.skill-group-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 0.8rem;
+
+  padding-top: 0.75rem;
+}
+
+.skill-group-node {
+  position: relative;
+
+  display: grid;
+  gap: 0.55rem;
+
+  min-width: 0;
+  padding: 0.7rem 0.55rem;
+
+  border-top: 3px solid #ff4fa8;
+
+  box-sizing: border-box;
+}
+
+.skill-major--blue .skill-group-node {
+  border-color: #8fe8ff;
+}
+
+
+/* Group connector */
+
+.skill-group-node::before {
+  content: "";
+
+  position: absolute;
+
+  top: -0.95rem;
+  left: 50%;
+
+  height: 0.95rem;
+
+  border-left: 2px solid #ff4fa8;
+
+  transform: translateX(-50%);
+}
+
+.skill-major--blue .skill-group-node::before {
+  border-color: #8fe8ff;
+}
+
+
+/* =========================================
+   GROUP HEADING
+   ========================================= */
+
+.skill-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  min-width: 0;
+
+  color: #ffde59;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+
+  text-transform: uppercase;
+}
+
+.skill-group-heading span {
+  flex: 0 0 auto;
+
+  color: #54f3a9;
+  font-size: 0.85rem;
+}
+
+
+/* =========================================
+   SKILL LEAVES
+   ========================================= */
+
+.skill-leaf-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 0.55rem;
+}
+
+.skill-node {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.2rem;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 62px;
+
+  padding: 0.5rem 0.3rem;
+
+  border: 3px solid #ff4fa8;
+  background: #281a3b;
+  color: #fff6ff;
+
+  cursor: pointer;
+
+  box-shadow: 3px 3px 0 #0b0a13;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+
+  box-sizing: border-box;
+}
+
+.skill-major--blue .skill-node {
+  border-color: #8fe8ff;
+  background: #172e42;
+}
+
+.skill-node-core {
+  color: #ffde59;
+  font-size: 0.95rem;
+}
+
+.skill-node-name {
+  max-width: 100%;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+
+  line-height: 1.15;
+  text-align: center;
+
+  overflow-wrap: anywhere;
+}
+
+.skill-node-state {
+  color: #54f3a9;
+
+  font-family: "Courier New", monospace;
+  font-size: 0.48rem;
+  letter-spacing: 0.04em;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   HOVER / ACTIVE
+   ========================================= */
+
+.skill-node:hover,
+.skill-node.active {
+  transform: translateY(-3px);
+  background: #57304d;
+}
+
+.skill-major--blue .skill-node:hover,
+.skill-major--blue .skill-node.active {
+  background: #24536b;
+}
+
+.skill-major.active-path,
+.skill-major.hover-path {
+  box-shadow: 0 0 0 3px rgba(255, 222, 89, 0.28);
+}
+
+.skill-group-node.active-path,
+.skill-group-node.hover-path {
+  background: rgba(255, 222, 89, 0.06);
+}
+
+.skill-major.active-path .skill-major-path,
+.skill-major.hover-path .skill-major-path {
+  border-left-style: solid;
+  border-left-width: 5px;
+}
+
+.skill-major.active-path .skill-major-path {
+  animation: skill-path-unlock 0.28s steps(3, end);
+}
+
+@keyframes skill-path-unlock {
+  0% {
+    opacity: 0.25;
+    transform: translateX(-50%) scaleY(0.35);
+    transform-origin: top;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scaleY(1);
+    transform-origin: top;
+  }
+}
+
+
+/* =========================================
+   SKILL DETAIL
+   ========================================= */
+
+.skill-detail-badge {
+  margin-bottom: 0.25rem;
+  background: #ff4fa8;
+}
+
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+  .skill-tree {
+    padding: 1.25rem 1rem;
+  }
+
+  .skill-major-grid {
+    gap: 1.25rem;
+  }
+
+  .skill-major {
+    padding: 0.8rem;
+  }
+
+  .skill-group-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-leaf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 650px) {
+
+  .skill-tree {
+    gap: 1rem;
+    padding: 1rem 0.75rem;
+  }
+
+
+  /* Root */
+
+  .skill-tree-root {
+    width: 150px;
+  }
+
+
+  /* One branch under the root */
+
+  .skill-major-grid {
+    grid-template-columns: 1fr;
+
+    gap: 1.5rem;
+
+    padding-top: 0;
+  }
+
+
+  /* Remove desktop horizontal branch */
+
+  .skill-major-grid::before {
+    display: none;
+  }
+
+  .skill-major-grid::after {
+    top: -1rem;
+    height: 1rem;
+  }
+
+
+  /* Each major card */
+
+  .skill-major {
+    width: 100%;
+
+    padding: 0.8rem;
+
+    gap: 0.85rem;
+  }
+
+  .skill-major::before {
+    top: -1rem;
+    height: 1rem;
+  }
+
+
+  /* Groups */
+
+  .skill-group-grid {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 0.6rem;
+  }
+
+
+  /* Skill cards */
+
+  .skill-node {
+    min-height: 58px;
+    padding: 0.45rem 0.2rem;
+  }
+
+  .skill-node-name {
+    font-size: 0.6rem;
+  }
+
+  .skill-node-state {
+    font-size: 0.44rem;
+  }
+}
+
+
+/* =========================================
+   SMALL PHONES
+   ========================================= */
+
+@media (max-width: 430px) {
+
+  .skill-tree {
+    padding: 0.8rem 0.55rem;
+  }
+
+  .skill-tree-root {
+    width: 140px;
+    padding: 0.6rem 0.7rem;
+  }
+
+  .skill-tree-root strong {
+    font-size: 0.95rem;
+  }
+
+  .skill-major {
+    padding: 0.7rem;
+  }
+
+  .skill-group-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-leaf-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-node {
+    min-height: 55px;
+  }
+}
+
+.quest-journal {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem 0.8rem 1rem 1.2rem;
+  background: #30233b;
+  border: 4px solid #ffde59;
+  box-shadow: inset 0 0 0 4px #1a1425, 6px 6px 0 #0b0a13;
+}
+
+.quest-journal::before {
+  content: "";
+  position: absolute;
+  left: 2.35rem;
+  top: 1.4rem;
+  bottom: 1.4rem;
+  border-left: 3px dotted #8fe8ff;
+}
+
+.quest-entry { position: relative; z-index: 1; }
+
+.quest-marker {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem;
+  border: 3px solid #ff4fa8;
+  background: #3e2440;
+  color: #fff6ff;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 4px 4px 0 #0b0a13;
+}
+
+.quest-entry--blue .quest-marker { border-color: #8fe8ff; background: #1d3748; }
+.quest-marker:hover, .quest-entry-open .quest-marker { transform: translateX(5px); }
+.quest-checkpoint { color: #ffde59; font-size: 1.7rem; text-align: center; }
+.quest-entry-main { display: grid; gap: 0.25rem; }
+.quest-entry-main strong { font-family: "Courier New", monospace; font-size: 0.9rem; text-transform: uppercase; }
+.quest-type, .quest-date, .quest-state { font-family: "Courier New", monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.quest-type { color: #ff9ad9; }
+.quest-date { color: #8fe8ff; }
+.quest-state { padding: 0.3rem 0.4rem; background: #54f3a9; color: #101522; font-weight: 800; }
+.quest-detail { margin: 0 0.8rem 0 3.2rem; padding: 0.75rem 1rem; border: 3px dashed #ffde59; background: #1a1628; color: #eeeafa; font-size: 0.85rem; line-height: 1.55; }
+.quest-detail p { margin: 0; }
+.quest-detail strong { color: #ffde59; }
+.quest-detail-open { animation: arcade-pop 0.25s steps(3, end); }
+
+  .avatar-flip__inner {
+    transition: none;
+  }
+
+  .bonus-object {
+    transition: none;
+  }
+
+
+.panel-card {
+  padding: 1rem 0.9rem;
+}
+
+.panel-card h2 {
+  margin: 0.5rem 0 0.3rem;
+  font-family: "Courier New", monospace;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.panel-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #eef0ff;
+}
+
+.panel-card--pink { border-color: rgba(255, 79, 168, 0.6); background: rgba(255, 79, 168, 0.08); }
+.panel-card--blue { border-color: rgba(84, 160, 255, 0.6); background: rgba(84, 160, 255, 0.08); }
+
+.arcade-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+  padding: 0.42rem 1rem;
+  border-top: 3px solid #54f3a9;
+  background: rgba(12, 20, 37, 0.96);
+  box-shadow: 0 -4px 0 rgba(11, 20, 35, 0.35);
+}
+
+.footer-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.28rem 0.6rem;
+  border: 2px solid rgba(143, 232, 255, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.footer-item strong {
+  color: #f9f5ff;
+}
+
+@media (max-width: 1100px) {
+  .profile-card {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .arcade-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "brand meta"
+      "nav nav";
+    align-items: center;
+    padding: 0.55rem 0.7rem;
+  }
+
+  .hud-brand { grid-area: brand; }
+  .hud-meta { grid-area: meta; }
+
+  .arcade-nav {
+    grid-area: nav;
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    height: 34px;
+    min-height: 34px;
+    padding-bottom: 0.2rem;
+    scrollbar-width: thin;
+  }
+
+  .nav-pill { flex: 0 0 auto; padding: 0.38rem 0.5rem; font-size: 0.56rem; }
+
+  .arcade-stage {
+    width: min(100% - 1rem, 680px);
+    margin-top: 1rem;
+  }
+
+  .profile-card {
+    padding: 1rem;
+  }
+
+  .game-view {
+    padding: 0.85rem;
+  }
+
+  .view-heading {
+    flex-direction: column;
+  }
+
+  .mission-map {
+    grid-template-columns: 1fr;
+    padding: 0.8rem;
+  }
+
+  .mission-node:nth-child(even)::before,
+  .skill-node::before {
+    display: none;
+  }
+
+  .mission-briefing,
+  .skill-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-tree {
+    padding: 1rem 0.55rem;
+  }
+
+  .skill-tree-root-path {
+    height: 1.25rem;
+  }
+
+  .skill-major-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 0.5rem;
+  }
+
+  .skill-major-grid::before {
+    display: none;
+  }
+
+  .skill-major::before {
+    top: -2rem;
+    height: 2rem;
+  }
+
+  .skill-group-grid {
+    gap: 0.55rem;
+  }
+
+  .quest-marker {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+
+  .quest-date,
+  .quest-state {
+    grid-column: 2;
+  }
+
+  .quest-detail {
+    margin-left: 0.6rem;
+  }
+}
+  /* =========================================
+   TRANSMISSION — GAME BOY CONSOLE
+   ========================================= */
+
+.transmission-view {
+  position: relative;
+}
+
+/* MAIN CONSOLE */
+.transmission-terminal {
+  width: min(1050px, 92%);
+  margin: 1rem auto 0;
+  padding: 20px 24px 16px;
+  background: #b8b89f;
+  border: 5px solid #171717;
+  border-radius: 18px 18px 42px 42px;
+  box-shadow:
+    10px 10px 0 #171717,
+    inset 0 0 0 4px #d8d8bc;
+}
+
+/* SCREEN */
+.transmission-screen {
+  position: relative;
+  min-height: 0;
+  height: 270px;
+  padding: 20px;
+  background: #8bac70;
+  border: 8px solid #303028;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 0 0 4px #536044,
+    inset 0 0 30px rgba(20, 30, 15, 0.28);
+}
+
+
+/* SCREEN SCANLINES */
+.transmission-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 4px,
+    rgba(30, 40, 20, 0.08) 4px 6px
+  );
+}
+
+/* SCREEN CONTENT */
+.transmission-screen-content {
+  position: relative;
+  z-index: 1;
+}
+
+.transmission-screen h2 {
+  margin: 0 0 10px;
+  color: #24351e;
+  font-family: "Courier New", monospace;
+  font-size: clamp(1.35rem, 3vw, 2rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.transmission-screen p {
+  margin: 0 0 12px;
+  max-width: 650px;
+  color: #24351e;
+  font-family: "Courier New", monospace;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* CONTACT OPTIONS */
+.transmission-channels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* GAME BOY MENU BUTTONS */
+.channel-switch {
+  display: block;
+  min-width: 0;
+  padding: 9px 10px;
+  border: 4px solid #24351e;
+  background: #71915d;
+  color: #24351e;
+  cursor: pointer;
+  text-align: center;
+  box-shadow: 4px 4px 0 #24351e;
+  font-family: "Courier New", monospace;
+  text-decoration: none;
+}
+
+.channel-switch:hover,
+.channel-switch.selected {
+  background: #9fbd82;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #24351e;
+}
+
+.channel-switch > span {
+  display: block;
+  margin-bottom: 3px;
+  color: #24351e;
+  font-size: 1rem;
+}
+
+.channel-switch strong {
+  display: block;
+  color: #24351e;
+  font-family: "Courier New", monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.channel-switch small {
+  display: block;
+  margin-top: 3px;
+  color: #344b2c;
+  font-family: "Courier New", monospace;
+  font-size: 0.48rem;
+}
+
+/* CONTACT STATUS */
+.transmission-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 10px;
+  border: 3px solid #24351e;
+  background: #71915d;
+  color: #24351e;
+  font-family: "Courier New", monospace;
+  font-size: 0.52rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.status-light {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 9px;
+  border: 2px solid #24351e;
+  background: #9fbd82;
+}
+
+.status-light--ready {
+  background: #24351e;
+}
+
+/* BOTTOM CONSOLE */
+.transmission-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+/* D-PAD */
+.transmission-dpad {
+  position: relative;
+  width: 65px;
+  height: 65px;
+}
+
+.transmission-dpad::before,
+.transmission-dpad::after {
+  content: "";
+  position: absolute;
+  background: #303028;
+  border-radius: 4px;
+}
+
+.transmission-dpad::before {
+  width: 23px;
+  height: 65px;
+  left: 21px;
+  top: 0;
+}
+
+.transmission-dpad::after {
+  width: 65px;
+  height: 23px;
+  left: 0;
+  top: 21px;
+}
+
+/* A / B BUTTONS */
+.transmission-buttons {
+  display: flex;
+  gap: 12px;
+  transform: rotate(-15deg);
+}
+
+.transmission-button {
+  width: 42px;
+  height: 42px;
+  border: 4px solid #303028;
+  border-radius: 50%;
+  background: #70405e;
+  box-shadow: 3px 3px 0 #303028;
+}
+
+/* SELECT / START */
+.transmission-start-select {
+  display: flex;
+  gap: 8px;
+}
+
+.transmission-start-select span {
+  display: block;
+  width: 38px;
+  height: 9px;
+  border: 3px solid #303028;
+  border-radius: 8px;
+  background: #777766;
+}
+
+/* SPEAKER */
+.transmission-speaker {
+  display: grid;
+  grid-template-columns: repeat(4, 5px);
+  gap: 5px;
+  margin-top: 10px;
+  justify-content: flex-end;
+}
+
+.transmission-speaker span {
+  width: 5px;
+  height: 5px;
+  background: #55554a;
+  border-radius: 50%;
+}
+@media (max-width: 700px) {
+  .transmission-terminal {
+    width: 94%;
+    padding: 14px;
+    border-width: 4px;
+    border-radius: 14px 14px 30px 30px;
+  }
+
+  .transmission-screen {
+    height: auto;
+    min-height: 350px;
+    padding: 14px;
+  }
+
+  .transmission-channels {
+    grid-template-columns: 1fr;
+  }
+
+  .transmission-controls {
+    margin-top: 18px;
+  }
+
+  .transmission-dpad {
+    transform: scale(0.78);
+    transform-origin: left center;
+  }
+
+  .transmission-buttons {
+    transform: rotate(-15deg) scale(0.8);
+  }
+
+  .transmission-start-select {
+    display: none;
+  }
+}
