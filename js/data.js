@@ -6,15 +6,16 @@ const portfolioData = {
     learning: 'Python, Data Structures & Algorithms, Data Science fundamentals, and Machine Learning — while building projects to turn what I learn into something real.',
     interests: 'Creative design, digital art, writing, storytelling, technology, and building interactive experiences that are actually fun to use.',
     links: {
-      github: 'https://www.github.com/swaradesai29',
-      linkedin: 'https://linkedin.com/in/swaradesai29'
+      github: 'https://github.com/swaradesai29',
+      linkedin: 'https://www.linkedin.com/in/swara-desai-6019803b4/',
+      email: 'mailto:swaradesai1229@gmail.com'
     }
   },
   projects: [
   {
     id: 'nutricoach',
     title: 'NutriCoach',
-    category: 'HEALTH & DATA',
+    category: 'NLP',
     status: 'COMPLETED',
     techStack: ['Python', 'Streamlit', 'Gemini'],
     description: 'A personalized nutrition assistant designed to help users make better food choices and build healthier eating habits.',
@@ -51,7 +52,7 @@ const portfolioData = {
   {
     id: 'jee-mocktest',
     title: 'JEE Mock Test',
-    category: 'WEB DEVELOPMENT',
+    category: 'JAVA AND DATABASES',
     status: 'COMPLETED',
     techStack: ['Java', 'Apache Tomcat', 'MySQL', 'HTML', 'CSS', 'JavaScript'],
     description: 'A mock test application built to simulate an online examination experience with question handling and test functionality.',
@@ -85,7 +86,7 @@ const portfolioData = {
     date: '2026',
     status: 'CURRENT',
     description:
-      'Made it through first year and unlocked Level 02. Now studying Computer Science Engineering with a specialization in Data Science at DJSCE. SGPA: 9.52 / 10'
+      'Made it through first year with a SGPA of 9.52 / 10 in the second SEM. Now studying Computer Science Engineering with a specialization in Data Science at DJSCE. SGPA: 9.52 / 10'
   },
   {
     id: 'e2',
@@ -93,11 +94,7 @@ const portfolioData = {
     date: 'MAY 2025 – JULY 2025',
     status: 'COMPLETED',
     description:
-      'My first internship as a Software & Data Engineering Intern at Qarazien. Worked on GenAI, data ingestion, OCR, MySQL and full-stack tooling — including building a POC using LLM APIs and a batch import tool for question banks.'
+      'My first internship as a Software & Data Engineering Intern at Qarazien. Worked on data ingestion, OCR, MySQL, and JAVA — including building a POC using LLM APIs and a batch import tool for question banks.'
   }
-],
-  extras: {
-    hobbies: ['[ PLACEHOLDER ]', '[ PLACEHOLDER ]'],
-    funFact: '[ PLACEHOLDER ]'
-  }
+]
 };

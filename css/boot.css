@@ -92,7 +92,7 @@
   margin-top: 1rem;
   color: #9cebff;
   font-family: "Courier New", monospace;
-  font-size: 0.72rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -107,7 +107,7 @@
   cursor: pointer;
   box-shadow: 6px 6px 0 #0c0915;
   font-family: "Courier New", monospace;
-  font-size: 0.8rem;
+  font-size: 1.5rem;
   font-weight: 900;
   letter-spacing: 0.12em;
 }

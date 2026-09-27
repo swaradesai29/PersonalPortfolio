@@ -213,7 +213,7 @@
 .goal-label,
 .eyebrow,
 .stat-label {
-  font-size: 0.62rem;
+  font-size: 1rem;
   margin: 0;
   color: #9cebff;
 }
@@ -435,7 +435,7 @@
   box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
   color: #150d25;
   font-family: "Courier New", monospace;
-  font-size: 0.7rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -587,8 +587,8 @@
 
 .view-subtitle {
   margin: 0;
-  color: #dcd9f0;
-  font-size: 0.88rem;
+  color: #c9c5ba;
+  font-size: 1rem;
 }
 
 .map-counter {
@@ -763,7 +763,7 @@
   margin-bottom: 0.4rem;
 
   font-family: "Courier New", monospace;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.3;
 
   text-transform: uppercase;
@@ -794,26 +794,33 @@
   color: #ffca4b;
 }
 
-
 /* =========================================
    MISSION BRIEFING
    ========================================= */
 
 .mission-briefing {
   display: grid;
-  grid-template-columns: 90px minmax(0, 1fr);
-
-  gap: 1.2rem;
-  align-items: center;
-
-  min-height: 430px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+  min-height: 340px;
   margin-top: 0;
   padding: 1.5rem;
-
   border: 4px solid #54f3a9;
   background: #101524;
-
   box-shadow: 6px 6px 0 #0b0a13;
+  box-sizing: border-box;
+}
+
+/* Remove the unused empty column from the briefing */
+.mission-briefing > div[aria-hidden="true"] {
+  display: none;
+}
+
+/* Keep briefing text neatly aligned */
+.briefing-copy {
+  min-width: 0;
+  width: 100%;
 }
 
 
@@ -863,27 +870,6 @@
 }
 
 
-/* ---------- BRIEFING ART ---------- */
-
-.briefing-art {
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.5rem;
-
-  min-height: 150px;
-
-  border: 3px solid #ffde59;
-  background: #30234a;
-
-  color: #ffde59;
-  font-size: 1.35rem;
-}
-
-.briefing-art span:nth-child(2) {
-  color: #ff4fa8;
-  font-size: 2rem;
-}
 
 
 /* ---------- BRIEFING CONTENT ---------- */
@@ -906,6 +892,7 @@
 
 .briefing-kicker {
   margin: 0;
+  font-size: 1rem;
   color: #9cebff;
 }
 
@@ -919,7 +906,7 @@
   color: #101522;
 
   font-family: "Courier New", monospace;
-  font-size: 0.62rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 
@@ -1020,19 +1007,47 @@
 @media (max-width: 800px) {
 
   .missions-view {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
   }
 
-  .missions-view .view-heading,
-  .missions-view .map-back-button {
+  .missions-view .view-heading {
+    order: 1;
     grid-column: auto;
   }
 
-  .mission-map {
+  .missions-view .mission-briefing {
+    order: 2;
+    grid-template-columns: 1fr;
     min-height: auto;
     padding: 1rem;
+  }
 
+  .missions-view .mission-map {
+    order: 3;
+    min-height: auto;
+    max-height: 380px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #ff4fa8 #17132a;
+    -webkit-overflow-scrolling: touch;
+    padding: 1rem 0.8rem;
     gap: 0.8rem;
+  }
+
+  .missions-view .mission-map::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .missions-view .mission-map::-webkit-scrollbar-track {
+    background: #17132a;
+  }
+
+  .missions-view .mission-map::-webkit-scrollbar-thumb {
+    background: #ff4fa8;
+    border-radius: 2px;
   }
 
   .mission-map::before {
@@ -1044,6 +1059,7 @@
   .mission-node,
   .mission-node:nth-child(even),
   .mission-node--blue {
+    flex-shrink: 0;
     width: calc(100% - 1.5rem);
 
     align-self: flex-end;
@@ -1056,19 +1072,17 @@
     right: auto;
   }
 
-  .mission-briefing {
-    grid-template-columns: 1fr;
-
-    min-height: auto;
-    padding: 1rem;
-  }
-
   .briefing-art {
     min-height: 90px;
   }
 
   .briefing-copy h2 {
     font-size: 1.2rem;
+  }
+
+  .missions-view .map-back-button {
+    order: 4;
+    grid-column: auto;
   }
 }
 
@@ -1124,25 +1138,16 @@
 
 .skill-tree-root strong {
   color: #ffde59;
-  font-size: 1.05rem;
+  font-size: 2rem;
 }
 
-.skill-tree-root-label {
-  color: #ff9ad9;
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
-}
 
 .skill-tree-root-core {
   color: #ffde59;
   font-size: 1.1rem;
 }
 
-.skill-tree-root > span:last-child {
-  color: #8fe8ff;
-  font-size: 0.55rem;
-  letter-spacing: 0.1em;
-}
+
 
 
 /* Root → major branch */
@@ -1296,13 +1301,13 @@
 }
 
 .skill-major-node strong {
-  font-size: 0.88rem;
+  font-size: 2rem;
   line-height: 1.2;
 }
 
 .skill-major-node > span:last-child {
   color: #ffde59;
-  font-size: 0.56rem;
+  font-size: 1rem;
   letter-spacing: 0.08em;
 }
 
@@ -1397,19 +1402,14 @@
   color: #ffde59;
 
   font-family: "Courier New", monospace;
-  font-size: 0.6rem;
+  font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.05em;
 
   text-transform: uppercase;
 }
 
-.skill-group-heading span {
-  flex: 0 0 auto;
 
-  color: #54f3a9;
-  font-size: 0.85rem;
-}
 
 
 /* =========================================
@@ -1458,14 +1458,14 @@
 
 .skill-node-core {
   color: #ffde59;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .skill-node-name {
   max-width: 100%;
 
   font-family: "Courier New", monospace;
-  font-size: 0.64rem;
+  font-size: 1rem;
   font-weight: 800;
 
   line-height: 1.15;
@@ -1478,7 +1478,7 @@
   color: #54f3a9;
 
   font-family: "Courier New", monospace;
-  font-size: 0.48rem;
+  font-size: 0.8rem;
   letter-spacing: 0.04em;
 
   text-align: center;
@@ -1692,7 +1692,9 @@
     min-height: 55px;
   }
 }
-
+/* =========================================
+   QUEST JOURNAL
+   ========================================= */
 .quest-journal {
   position: relative;
   display: grid;
@@ -1733,8 +1735,8 @@
 .quest-marker:hover, .quest-entry-open .quest-marker { transform: translateX(5px); }
 .quest-checkpoint { color: #ffde59; font-size: 1.7rem; text-align: center; }
 .quest-entry-main { display: grid; gap: 0.25rem; }
-.quest-entry-main strong { font-family: "Courier New", monospace; font-size: 0.9rem; text-transform: uppercase; }
-.quest-type, .quest-date, .quest-state { font-family: "Courier New", monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.quest-entry-main strong { font-family: "Courier New", monospace; font-size: 1.2rem; text-transform: uppercase; }
+.quest-type, .quest-date, .quest-state { font-family: "Courier New", monospace; font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .quest-type { color: #ff9ad9; }
 .quest-date { color: #8fe8ff; }
 .quest-state { padding: 0.3rem 0.4rem; background: #54f3a9; color: #101522; font-weight: 800; }
@@ -1743,15 +1745,6 @@
 .quest-detail strong { color: #ffde59; }
 .quest-detail-open { animation: arcade-pop 0.25s steps(3, end); }
 
-  .avatar-flip__inner {
-    transition: none;
-  }
-
-  .bonus-object {
-    transition: none;
-  }
-
-
 .panel-card {
   padding: 1rem 0.9rem;
 }
@@ -1759,14 +1752,14 @@
 .panel-card h2 {
   margin: 0.5rem 0 0.3rem;
   font-family: "Courier New", monospace;
-  font-size: 1.3rem;
-  letter-spacing: 0.08em;
+  font-size: 2em;
+  letter-spacing: 0.5em;
   text-transform: uppercase;
 }
 
 .panel-card p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: #eef0ff;
 }
@@ -1789,20 +1782,43 @@
 }
 
 .footer-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.28rem 0.6rem;
+  padding: 0.32rem 0.75rem;
   border: 2px solid rgba(143, 232, 255, 0.28);
   background: rgba(255, 255, 255, 0.04);
+  color: #9cebff;
   font-family: "Courier New", monospace;
-  font-size: 0.62rem;
+  font-size: 0.64rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.footer-item:hover {
+  background: rgba(143, 232, 255, 0.15);
+  border-color: #8fe8ff;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 #0b1423;
+}
+
+.footer-item:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #0b1423;
 }
 
 .footer-item strong {
   color: #f9f5ff;
+  transition: color 0.15s ease;
+}
+
+.footer-item:hover strong {
+  color: #ffde59;
 }
 
 @media (max-width: 1100px) {
@@ -1821,6 +1837,19 @@
       "nav nav";
     align-items: center;
     padding: 0.55rem 0.7rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+    will-change: transform;
+  }
+
+  .arcade-header.header--hidden {
+    transform: translateY(-100%);
+  }
+
+  .companion-slot {
+    display: none !important;
   }
 
   .hud-brand { grid-area: brand; }
@@ -1852,12 +1881,115 @@
     padding: 1rem;
   }
 
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .stat-panel {
+    padding: 0.65rem 0.75rem;
+    min-height: auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-panel .stat-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  .stat-panel p {
+    font-size: 0.78rem;
+    line-height: 1.45;
+    margin-top: 0.35rem;
+    overflow-wrap: break-word;
+  }
+
+  .goal-panel {
+    padding: 0.75rem 0.85rem;
+    margin-bottom: 0.85rem;
+  }
+
+  .goal-panel .goal-label {
+    font-size: 0.65rem;
+  }
+
+  .goal-panel p {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .profile-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+    width: 100%;
+  }
+
+  .profile-actions .btn.arcade-btn {
+    width: 100%;
+    min-height: 42px;
+    padding: 0.65rem 0.35rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 #0b1423;
+  }
+
+  .arcade-footer {
+    gap: 0.45rem;
+    padding: 0.45rem 0.6rem;
+    justify-content: center;
+  }
+
+  .footer-item {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.56rem;
+    gap: 0.35rem;
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 36px;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
   .game-view {
     padding: 0.85rem;
   }
 
   .view-heading {
+    position: relative;
+    display: flex;
     flex-direction: column;
+    padding-right: 120px;
+    margin-bottom: 1rem;
+  }
+
+  .view-heading h1 {
+    font-size: clamp(1.6rem, 5.5vw, 2.4rem);
+    line-height: 1;
+  }
+
+  .view-heading .view-subtitle {
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+
+  .map-counter {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0.35rem 0.55rem;
+    font-size: 0.62rem;
+    white-space: nowrap;
+    box-shadow: 3px 3px 0 #0b0a13;
+    z-index: 2;
   }
 
   .mission-map {
@@ -1974,7 +2106,7 @@
   margin: 0 0 10px;
   color: #24351e;
   font-family: "Courier New", monospace;
-  font-size: clamp(1.35rem, 3vw, 2rem);
+  font-size: 1.35rem;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -1984,7 +2116,7 @@
   max-width: 650px;
   color: #24351e;
   font-family: "Courier New", monospace;
-  font-size: 0.75rem;
+  font-size: 1rem;
   line-height: 1.5;
 }
 
@@ -2028,7 +2160,7 @@
   display: block;
   color: #24351e;
   font-family: "Courier New", monospace;
-  font-size: 0.62rem;
+  font-size: 1.2rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -2038,7 +2170,7 @@
   margin-top: 3px;
   color: #344b2c;
   font-family: "Courier New", monospace;
-  font-size: 0.48rem;
+  font-size: 1rem;
 }
 
 /* CONTACT STATUS */

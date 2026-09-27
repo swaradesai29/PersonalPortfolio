@@ -399,39 +399,13 @@ body {
    MOBILE
    ======================================== */
 
-@media (max-width: 700px) {
+@media (max-width: 780px) {
 
   .companion-slot {
-    width: 180px;
-    height: 280px;
-  }
-
-  .companion-image {
-    height: 280px;
-  }
-
-  .companion-profile {
-    left:-15px;
-    bottom: 45px;
-  }
-
-  .companion-missions,
-  .companion-quests,
-  .companion-transmission {
-  right: 35px;
-  bottom: 42px;
-
-  width: 210px;
-  height: auto;
-
-  z-index: 20;
-}
-
-  .companion-skills {
-    right: 5px;
-    top: 220px;
+    display: none !important;
   }
 
 }
+
 
 

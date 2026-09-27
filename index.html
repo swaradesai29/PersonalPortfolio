@@ -17,7 +17,6 @@
  <section id="start-screen">
 
     <div class="arcade-start-frame">
-      <div class="arcade-start-stars" aria-hidden="true">*   +   *   +   *</div>
       <div class="crt-content">
 
             <!-- START -->
@@ -77,13 +76,6 @@
     <div class="boot-content">
       <div class="boot-logo">SWARA.EXE</div>
       <div class="boot-lines">
-        <div>BIOS Date 09/12/26 14:02:11 Ver 1.00</div>
-        <div>CPU: ProcessUnit V 2.4GHz</div>
-        <div>Speed : 2.40 GHz</div>
-        <br>
-        <div>Press DEL to run Setup</div>
-        <div>Press ESC to skip boot</div>
-        <br>
         <div class="boot-loading">
           Loading SWARA.EXE
           <span class="loading-bar">
@@ -117,15 +109,9 @@
         <button type="button" class="nav-pill" data-view="quests">Quest Log</button>
         <button type="button" class="nav-pill" data-view="transmission">Transmission</button>
       </nav>
-
-      <div class="hud-meta">
-        <span>SWARA.EXE</span>
-        <span>LV. 02</span>
-      </div>
     </header>
 
     <main class="arcade-stage">
-      <div class="level-banner" aria-hidden="true">CURRENT LEVEL // PLAYER HUB</div>
 
       <section class="arcade-content" aria-label="Player profile">
         <div class="profile-card">
@@ -149,7 +135,7 @@
     <!-- BACK: REAL PHOTO -->
     <span class="avatar-face avatar-face--photo">
       <img
-        src="assets/avatar/swara-real.jpg"
+        src="assets/avatar/swara-real.png"
         alt="Swara"
         class="avatar-image"
       />
@@ -161,7 +147,6 @@
           </div>
 
           <div class="profile-card__info">
-            <p class="eyebrow">PLAYER 01</p>
             <h1 class="data-profile-name">SWARA</h1>
             <div class="role-badge data-profile-role">ROLE PLACEHOLDER</div>
 
@@ -182,12 +167,12 @@
 
             <div class="goal-panel">
               <span class="goal-label">CAREER GOAL</span>
-              <p>Building creative digital experiences and growing into a developer who blends design, interaction, and problem-solving.</p>
+              <p>Building digital experiences and growing into a developer who blends design, interaction, and problem-solving.</p>
             </div>
 
             <div class="profile-actions">
               <a class="btn arcade-btn primary data-profile-project-link" href="#projects" target="_blank" rel="noreferrer">VIEW PROJECTS</a>
-              <a class="btn arcade-btn secondary data-profile-contact-link" href="#contact" target="_blank" rel="noreferrer">CONTACT</a>
+              <a class="btn arcade-btn primary data-profile-contact-link" href="#contact" target="_blank" rel="noreferrer">CONTACT</a>
             </div>
           </div>
         </div> 
@@ -195,11 +180,10 @@
         <section class="game-view missions-view" data-view-panel="missions" aria-label="Mission map" hidden>
           <div class="view-heading">
             <div>
-              <p class="eyebrow">WORLD SELECT</p>
               <h1>MISSION MAP</h1>
               <p class="view-subtitle">Choose a level and inspect the current mission briefing.</p>
             </div>
-            <span class="map-counter"><span data-mission-count>00</span> LEVELS</span>
+            <span class="map-counter">MISSIONS <span data-mission-count>00</span> </span>
           </div>
           <div class="mission-map" data-mission-map></div>
           <div class="mission-briefing" data-mission-briefing aria-live="polite">
@@ -214,8 +198,8 @@
         <section class="game-view skills-view" data-view-panel="skills" aria-label="Skill tree" hidden>
           <div class="view-heading">
             <div>
-              <p class="eyebrow">UPGRADE SCREEN</p>
               <h1>SKILL TREE</h1>
+              <p class="view-subtitle">A collection tree of unlocked skills</p>
             </div>
             <span class="map-counter">ABILITIES <strong data-skill-count>00</strong></span>
           </div>
@@ -229,11 +213,10 @@
         <section class="game-view quest-view" data-view-panel="quests" aria-label="Quest log" hidden>
           <div class="view-heading">
             <div>
-              <p class="eyebrow">ADVENTURE JOURNAL</p>
               <h1>QUEST LOG</h1>
               <p class="view-subtitle">A record of the player journey so far.</p>
             </div>
-            <span class="map-counter"><span data-quest-count>00</span> QUESTS</span>
+            <span class="map-counter">QUESTS <span data-quest-count>00</span> </span>
           </div>
           <div class="quest-journal" data-quest-log></div>
           <button type="button" class="map-back-button" data-return-profile>← RETURN TO PLAYER PROFILE</button>
@@ -247,14 +230,13 @@
 >
   <div class="view-heading">
     <div>
-      <p class="eyebrow">FINAL LEVEL</p>
       <h1>TRANSMISSION</h1>
       <p class="view-subtitle">
         You found the communication station. Choose an available channel.
       </p>
     </div>
 
-    <span class="map-counter">FINAL STAGE</span>
+    <span class="map-counter">CONTACT</span>
   </div>
 
   <div class="transmission-terminal">
@@ -267,10 +249,6 @@
         </p>
 
         <h2>TRANSMISSION READY</h2>
-
-        <p>
-          Want to connect? Pick a channel below.
-        </p>
 
         <div class="transmission-channels">
 
@@ -295,7 +273,7 @@
           </a>
 
           <a
-            href="https://www.https://www.linkedin.com/in/swara-desai-6019803b4/"
+            href="https://www.linkedin.com/in/swara-desai-6019803b4/"
             target="_blank"
             rel="noopener"
             class="channel-switch"
@@ -372,18 +350,34 @@
     </main>
 
     <footer class="arcade-footer">
-      <div class="footer-item">
-        <span class="footer-label">AREA</span>
-        <strong>PLAYER HUB</strong>
-      </div>
-      <div class="footer-item">
-        <span class="footer-label">SYSTEM</span>
-        <strong>LIVE</strong>
-      </div>
-      <div class="footer-item">
-        <span class="footer-label">MODE</span>
-        <strong>CREATIVE</strong>
-      </div>
+      <a
+        href="https://github.com/swaradesai29"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-item footer-link"
+        aria-label="GitHub Profile"
+      >
+        <span class="footer-label">◆</span>
+        <strong>GITHUB</strong>
+      </a>
+      <a
+        href="https://www.linkedin.com/in/swara-desai-6019803b4/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-item footer-link"
+        aria-label="LinkedIn Profile"
+      >
+        <span class="footer-label">●</span>
+        <strong>LINKEDIN</strong>
+      </a>
+      <a
+        href="mailto:swaradesai1229@gmail.com"
+        class="footer-item footer-link"
+        aria-label="Send Email"
+      >
+        <span class="footer-label">✉</span>
+        <strong>EMAIL</strong>
+      </a>
     </footer>
   </div>
 

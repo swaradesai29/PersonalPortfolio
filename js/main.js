@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   populateData();
   initArcadeViews();
   initProfileInteractions();
+  initMobileNavScroll();
 });
 
 function initProfileInteractions() {
@@ -44,6 +45,8 @@ function initArcadeViews() {
     transmission: transmissionView
   };
 
+  const header = document.querySelector('.arcade-header');
+
   navButtons.forEach(button => {
     button.addEventListener('click', () => {
       const viewName = button.dataset.view;
@@ -51,7 +54,10 @@ function initArcadeViews() {
       if (!views[viewName]) {
         return;
       }
-       updateCompanion(viewName);
+      if (header) {
+        header.classList.remove('header--hidden');
+      }
+      updateCompanion(viewName);
       Object.entries(views).forEach(([name, view]) => {
         view.hidden = name !== viewName;
       });
@@ -66,6 +72,9 @@ function initArcadeViews() {
 
   document.querySelectorAll('[data-return-profile]').forEach(button => {
     button.addEventListener('click', () => {
+      if (header) {
+        header.classList.remove('header--hidden');
+      }
       document.querySelector('.nav-pill[data-view="profile"]').click();
     });
   });
@@ -73,20 +82,12 @@ function initArcadeViews() {
   renderMissionMap();
   renderSkillTree();
   renderQuestLog();
-  initTransmission();
 }
 function updateCompanion(viewName) {
   const companion = document.querySelector('.companion-slot');
   const image = document.querySelector('.companion-image');
 
   if (!companion || !image) {
-    return;
-  }
-
-  /* Extras has its own character inside the mini-game */
-  if (viewName === 'extras') {
-    companion.className = 'companion-slot companion-hidden';
-    companion.style.display = 'none';
     return;
   }
 
@@ -164,23 +165,6 @@ function renderMissionMap() {
 
   count.textContent = String(projects.length).padStart(2, '0');
 
-  if (!projects.length) {
-    map.innerHTML = `
-      <div class="briefing-empty">
-        <span class="pixel-star">★</span>
-        <p>NO MISSIONS AVAILABLE</p>
-      </div>
-    `;
-
-    briefing.innerHTML = `
-      <div class="briefing-empty">
-        <span class="pixel-star">✦</span>
-        <p>MISSION DATABASE EMPTY</p>
-      </div>
-    `;
-
-    return;
-  }
 
   /*
     Create the arcade mission map.
@@ -198,7 +182,7 @@ function renderMissionMap() {
       <span class="mission-flag" aria-hidden="true">⚑</span>
 
       <span class="mission-number">
-        LEVEL ${String(index + 1).padStart(2, '0')}
+        MISSION ${String(index + 1).padStart(2, '0')}
       </span>
 
       <strong class="mission-node-title">
@@ -306,16 +290,14 @@ function missionBriefingMarkup(project, level) {
       : '';
 
   return `
-    <div class="briefing-art" aria-hidden="true">
-      <span>★</span>
-      <span>✦</span>
-      <span>★</span>
+    <div aria-hidden="true">
+    
     </div>
 
     <div class="briefing-copy">
 
       <p class="briefing-kicker">
-        ${level} / MISSION BRIEFING
+        ${level} 
       </p>
 
       <h2>${project.title}</h2>
@@ -410,9 +392,7 @@ function renderSkillTree() {
   tree.innerHTML = `
     <div class="skill-tree-root" data-tree-root-node>
       <span class="skill-tree-root-core"></span>
-      <span class="skill-tree-root-label">PLAYER 01</span>
       <strong>${portfolioData.about.name.toUpperCase()}</strong>
-      <span>SKILL TREE</span>
     </div>
     <div class="skill-tree-root-path" aria-hidden="true"></div>
     <div class="skill-major-grid">
@@ -477,7 +457,9 @@ function skillDetailMarkup(skill, category, relatedSkills) {
     </div>
   `;
 }
-
+/* =========================================
+    QUEST LOG
+    */
 function renderQuestLog() {
   const log = document.querySelector('[data-quest-log]');
   const count = document.querySelector('[data-quest-count]');
@@ -550,151 +532,6 @@ function renderQuestLog() {
   });
 }
 
-function initTransmission() {
-  const channels = document.querySelectorAll('[data-channel]');
-  const status = document.querySelector('[data-channel-status]');
-  const action = document.querySelector('[data-channel-action]');
-
-  if (!channels.length || !status || !action) {
-    return;
-  }
-
-  const channelData = {
-    github: {
-      label: 'GITHUB',
-      url: portfolioData.about.links.github,
-      action: 'OPEN CHANNEL',
-      detail: 'CODE ARCHIVE READY'
-    },
-    linkedin: {
-      label: 'LINKEDIN',
-      url: portfolioData.about.links.linkedin,
-      action: 'CONNECT',
-      detail: 'NETWORK LINK READY'
-    }
-  };
-
-  channels.forEach(channel => {
-    channel.addEventListener('click', () => {
-      const selected = channelData[channel.dataset.channel];
-      if (!selected || !selected.url) {
-        return;
-      }
-
-      channels.forEach(item => item.classList.remove('selected'));
-      channel.classList.add('selected');
-      status.classList.remove('channel-status-pop');
-      action.classList.remove('channel-action-pop');
-      void status.offsetWidth;
-      status.classList.add('channel-status-pop');
-      action.classList.add('channel-action-pop');
-      status.innerHTML = `<span class="status-light status-light--ready"></span><strong>CHANNEL SELECTED: ${selected.label}</strong><small>${selected.detail}</small>`;
-      action.hidden = false;
-      action.innerHTML = `<a class="station-action" href="${selected.url}" target="_blank" rel="noreferrer">${selected.action} ↗</a>`;
-    });
-  });
-}
-
-function initTaskbarAndStartMenu() {
-  const startBtn = document.getElementById('start-btn');
-  const startMenu = document.getElementById('start-menu');
-
-  if (!startBtn || !startMenu) {
-    return;
-  }
-  
-  startBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    startMenu.classList.toggle('hidden');
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!startMenu.contains(e.target) && e.target !== startBtn) {
-      startMenu.classList.add('hidden');
-    }
-  });
-
-  document.querySelectorAll('.start-menu-item').forEach(item => {
-    item.addEventListener('click', () => {
-      const appId = item.dataset.app;
-      if (typeof openWindow === 'function') {
-        openWindow(appId);
-      }
-      startMenu.classList.add('hidden');
-    });
-  });
-
-  setInterval(() => {
-    const timeEl = document.getElementById('tray-time');
-    if (timeEl) {
-      timeEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    }
-  }, 1000);
-}
-
-function updateTaskbar() {
-  const taskbarWindows = document.getElementById('taskbar-windows');
-  if (!taskbarWindows || !windows) {
-    return;
-  }
-
-  taskbarWindows.innerHTML = '';
-
-  Object.values(windows).forEach(win => {
-    if (win.isOpen) {
-      const btn = document.createElement('button');
-      btn.className = 'taskbar-window-btn';
-      if (win.el.classList.contains('window-active') && !win.isMinimized) {
-        btn.classList.add('active');
-      }
-      
-      const title = win.el.querySelector('.window-title').textContent;
-      btn.innerHTML = `<span class="taskbar-icon">■</span> ${title}`;
-      
-      btn.addEventListener('click', () => {
-        if (win.isMinimized) {
-          openWindow(win.id);
-        } else if (win.el.classList.contains('window-active')) {
-          minimizeWindow(win.id);
-        } else {
-          focusWindow(win.id);
-        }
-      });
-      
-      taskbarWindows.appendChild(btn);
-    }
-  });
-}
-
-function initDesktopIcons() {
-  const icons = document.querySelectorAll('.desktop-icon');
-  const desktopGrid = document.getElementById('desktop-grid');
-
-  if (!icons.length || !desktopGrid) {
-    return;
-  }
-
-  icons.forEach(icon => {
-    icon.addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
-      icon.classList.add('selected');
-    });
-
-    icon.addEventListener('dblclick', (e) => {
-      e.stopPropagation();
-      const appId = icon.dataset.app;
-      if (typeof openWindow === 'function') {
-        openWindow(appId);
-      }
-    });
-  });
-
-  desktopGrid.addEventListener('click', () => {
-    document.querySelectorAll('.desktop-icon').forEach(i => i.classList.remove('selected'));
-  });
-}
-
 function populateData() {
   const nameEls = document.querySelectorAll('.data-profile-name');
   nameEls.forEach(el => el.textContent = portfolioData.about.name.toUpperCase());
@@ -733,3 +570,71 @@ window.handleReboot = function() {
     }
   }
 };
+
+/* =========================================
+   MOBILE NAVBAR SCROLL AUTO-HIDE
+   ========================================= */
+
+function initMobileNavScroll() {
+  const header = document.querySelector('.arcade-header');
+  if (!header) return;
+
+  let lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+  let ticking = false;
+
+  function handleScrollUpdate() {
+    if (window.innerWidth > 780) {
+      header.classList.remove('header--hidden');
+      ticking = false;
+      return;
+    }
+
+    const currentScrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    const delta = currentScrollY - lastScrollY;
+
+    if (currentScrollY <= 15) {
+      header.classList.remove('header--hidden');
+    } else if (delta > 8 && currentScrollY > 50) {
+      header.classList.add('header--hidden');
+    } else if (delta < -8) {
+      header.classList.remove('header--hidden');
+    }
+
+    lastScrollY = Math.max(0, currentScrollY);
+    ticking = false;
+  }
+
+  function onScroll() {
+    if (!ticking) {
+      window.requestAnimationFrame(handleScrollUpdate);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const arcadeShell = document.querySelector('.arcade-shell');
+  if (arcadeShell) {
+    arcadeShell.addEventListener('scroll', () => {
+      if (window.innerWidth <= 780 && arcadeShell.scrollTop !== undefined) {
+        const shellScroll = arcadeShell.scrollTop;
+        const delta = shellScroll - lastScrollY;
+        if (shellScroll <= 15) {
+          header.classList.remove('header--hidden');
+        } else if (delta > 8 && shellScroll > 50) {
+          header.classList.add('header--hidden');
+        } else if (delta < -8) {
+          header.classList.remove('header--hidden');
+        }
+        lastScrollY = Math.max(0, shellScroll);
+      }
+    }, { passive: true });
+  }
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 780) {
+      header.classList.remove('header--hidden');
+    }
+  }, { passive: true });
+}
+
