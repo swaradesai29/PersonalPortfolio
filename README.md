@@ -1,52 +1,81 @@
-# SWARA.EXE
+# SWARA.EXE 🎮
 
-Interactive Retro Arcade Personal Portfolio System
+A personal portfolio website designed as a colourful, pixel-art arcade game. Explore my profile, projects, skills, and contact information through an interactive game-inspired interface.
 
-## Overview
-**SWARA.EXE** is an interactive, pixel-art arcade personal portfolio and digital resume for Swara Desai, CSE (Data Science) student at DJSCE. Built with a vibrant retro arcade interface, CRT monitor styling, and companion character animations.
+## ✨ Features
 
-## Features
-- **Arcade Boot Sequence**: Retro bootloader with interactive "ENTER SYSTEM" prompt and progress loading bar.
-- **Player Profile**: Interactive 3D flip card (Pixel Character / Real Photo), core stats, career goals, and quick action buttons.
-- **Mission Map**: Interactive level map displaying completed projects with categorized mission briefings and tech stack tags.
-- **Skill Tree**: Branching tech and creative skill trees with unlocked abilities and XP levels.
-- **Quest Log**: Adventure journal timeline documenting academic milestones and internship experience.
-- **Transmission Station**: Game Boy console interface with direct communication channels (Email, GitHub, LinkedIn).
-- **Pixel Companion System**: Animated companion that follows the player across different arcade views (desktop).
-- **Mobile Responsive Design**: Fully responsive layout with top-right section counters, contained scrollable mission map, side-by-side stats and buttons, and auto-hiding navigation bar on scroll.
+* **Player Profile:** Get to know me, my interests, and what I'm currently learning.
+* **Missions:** Explore my projects through an interactive mission map.
+* **Skill Tree:** Discover my technical and creative skills in a game-inspired layout.
+* **Quest Log:** View my experience, education, and milestones.
+* **Transmission:** Find my contact information and connect with me.
+* **Interactive Elements:** Navigate between sections and explore the portfolio through an arcade-inspired interface.
+* **Responsive Design:** Adapted for desktop and mobile screens.
 
-## Technology Stack
-- **HTML5**: Semantic document structure with accessible ARIA attributes.
-- **CSS3**: Pure Vanilla CSS, CSS Grid, Flexbox, custom properties (CSS variables), keyframe animations, and CRT scanline effects.
-- **JavaScript (ES6+)**: Pure Vanilla JavaScript with zero external frameworks or runtime dependencies.
+## 🛠️ Built With
 
-## Project Structure
+* HTML5
+* CSS3
+* Vanilla JavaScript
+
+No frameworks or external JavaScript libraries are required.
+
+## 🚀 Getting Started
+
+### Run Locally
+
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/swaradesai29/portfolio.git
+   ```
+
+2. Navigate to the project folder:
+
+   ```bash
+   cd portfolio
+   ```
+
+3. Open `index.html` in your browser.
+
+You can also use the **Live Server** extension in VS Code to run the website locally.
+
+## 📁 Project Structure
+
 ```text
-personalportfolio/
-├── index.html          # Main HTML entry point
+SWARA.EXE/
+├── index.html
 ├── css/
-│   ├── style.css       # Core design tokens, typography, and companion system
-│   ├── boot.css        # Arcade boot sequence and start screen styles
-│   └── desktop.css     # Arcade shell, view layouts, components, and responsive queries
+│   ├── style.css
+│   ├── desktop.css
+│   └── boot.css
 ├── js/
-│   ├── boot.js         # Boot sequence and loading animation controller
-│   ├── data.js         # Portfolio data source (projects, skills, experience, links)
-│   └── main.js         # Arcade view switcher, map & skill tree renderer, mobile nav controller
+│   ├── main.js
+│   ├── data.js
+│   └── boot.js
 ├── assets/
-│   └── avatar/         # Pixel art sprites, photo assets, and companion characters
-├── public/             # Favicons and SVG icons
-└── README.md           # Project documentation
+│   └── avatar/
+├── public/
+│   └── favicon.svg
+└── README.md
 ```
 
-## Running Locally
-This is a static website requiring no build tools or package managers. You can run it directly:
+## 🎨 Design
 
-1. Open `index.html` in any modern web browser, or
-2. Serve it with a local static server:
-   ```bash
-   # Using Python
-   python -m http.server 8000
-   
-   # Using Node.js
-   npx serve .
-   ```
+The website takes inspiration from pixel-art games and retro arcade interfaces, with colourful visuals, interactive sections, and game-like navigation.
+
+## 👩‍💻 About Me
+
+I'm Swara Desai, a Computer Science and Engineering student specialising in Data Science at Dwarkadas J. Sanghvi College of Engineering.
+
+I'm interested in data science, machine learning, web development, digital art, design, and creative technology.
+
+## 📬 Connect With Me
+
+* **GitHub:** [swaradesai29](https://github.com/swaradesai29)
+* **LinkedIn:** [Swara Desai](https://www.linkedin.com/in/swara-desai-6019803b4/)
+* **Email:** [swaradesai1229@gmail.com](mailto:swaradesai1229@gmail.com)
+
+---
+
+*Thanks for visiting SWARA.EXE. Have fun exploring!*
